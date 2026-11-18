@@ -336,6 +336,7 @@ input[type=range]::-moz-range-thumb{
   font-size:.95rem;line-height:1.55;color:var(--gris);
   padding-top:12px;border-top:1px solid rgba(11,59,46,.12);
 }
+.escudos.tres{grid-template-columns:repeat(3,1fr)}
 #cierre .regla{margin-top:clamp(28px,4vw,44px)}
 #cierre .nota{margin-top:28px}
 
@@ -365,7 +366,7 @@ footer .marca{
   .peldano{grid-template-columns:1fr;gap:10px;padding:18px 0}
   .peldano .barra{display:none}
   .peldano .glosa{margin-left:0;flex:1 0 100%;font-size:.9rem}
-  .bandeja,.escudos{grid-template-columns:1fr}
+  .bandeja,.escudos,.escudos.tres{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -527,7 +528,7 @@ footer .marca{
       <div class="calc-inputs">
         <div class="campo">
           <label for="s1">Consultas de este tipo que recibe cada abogado por semana <span class="val" id="v1">22</span></label>
-          <input type="range" id="s1" min="1" max="60" step="1" value="22">
+          <input type="range" id="s1" min="1" max="500" step="1" value="22">
         </div>
         <div class="campo">
           <label for="s2">Abogados que las atienden <span class="val" id="v2">1</span></label>
@@ -607,51 +608,35 @@ footer .marca{
   </div>
 </section>
 
-<!-- ============ 06 · PROTECCIÓN DE DATOS ============ -->
-<section id="cierre" class="claro">
+<!-- ============ 06 · EL TRATO CERCANO ============ -->
+<section class="claro">
   <div class="wrap">
-    <div class="kicker rv">06 — El secreto profesional</div>
-    <h2 class="rv d1">«Para eso hay que sacar los datos de mis clientes de donde están.»</h2>
-    <p class="lead rv d2" style="max-width:62ch">Es la primera pregunta que aparece cuando esto se cuenta, y es la pregunta correcta: de lo que ocurra con esa información respondes tú, no tu proveedor. La respuesta corta es que no hay que sacar nada de ningún sitio.</p>
+    <div class="kicker rv">06 — La cercanía</div>
+    <h2 class="rv d1">El trato cercano no vive en las consultas de dos minutos.</h2>
+    <p class="lead rv d2" style="max-width:62ch">Si tu despacho se distingue por la relación con sus clientes, esto no va de sustituirla. Va de protegerla: esa relación no se construye contestando «¿hay alguna novedad?». Se construye en los momentos en los que el cliente te necesita de verdad.</p>
 
-    <div class="escudos rv">
+    <div class="escudos tres rv">
       <div class="escudo">
         <div class="escudo-n">01</div>
-        <div class="escudo-af">Tus expedientes no cambian de casa.</div>
-        <div class="escudo-gl">Siguen en tu gestor. El sistema los consulta cuando hace falta para contestar una pregunta concreta; no se los queda ni monta un archivo paralelo.</div>
+        <div class="escudo-af">La primera reunión.</div>
+        <div class="escudo-gl">El cliente llega con el problema entero y decide si confía en ti. Eso no lo hace un sistema: lo hace una conversación contigo.</div>
       </div>
       <div class="escudo">
         <div class="escudo-n">02</div>
-        <div class="escudo-af">Consulta lo justo, no todo lo que podría.</div>
-        <div class="escudo-gl">Para responder «falta su certificado de empadronamiento» no hace falta abrir la demanda. Tú decides qué campos quedan disponibles y cuáles no salen nunca.</div>
+        <div class="escudo-af">La mala noticia.</div>
+        <div class="escudo-gl">Una resolución desfavorable no se comunica con un mensaje. Se explica en persona, con su contexto y con las opciones que quedan.</div>
       </div>
       <div class="escudo">
         <div class="escudo-n">03</div>
-        <div class="escudo-af">El responsable del tratamiento sigues siendo tú.</div>
-        <div class="escudo-gl">IURISTECH actúa como encargado del tratamiento, con el contrato de encargo del artículo 28 del RGPD: instrucciones documentadas, listado de subencargados y deber de confidencialidad del personal.</div>
-      </div>
-      <div class="escudo">
-        <div class="escudo-n">04</div>
-        <div class="escudo-af">Los datos de tus clientes no entrenan a nadie.</div>
-        <div class="escudo-gl">Se trabaja con planes empresariales cuyos términos excluyen el uso de los datos enviados para entrenar modelos, y con alojamiento en la Unión Europea. Lo que entra sirve para contestar esa consulta y para nada más.</div>
-      </div>
-      <div class="escudo">
-        <div class="escudo-n">05</div>
-        <div class="escudo-af">Cada cliente ve lo suyo, y queda rastro de todo.</div>
-        <div class="escudo-gl">Nadie accede a información de un asunto que no sea el propio. Cada consulta se registra con su fecha y su resultado: respondida o derivada a ti. Si un día tienes que demostrar qué se dijo y cuándo, está escrito.</div>
-      </div>
-      <div class="escudo">
-        <div class="escudo-n">06</div>
-        <div class="escudo-af">Si lo apagas, se apaga.</div>
-        <div class="escudo-gl">Se desactiva el servicio y se eliminan los datos alojados en el plazo que figure en contrato. Tu gestor se queda exactamente como estaba, porque la información nunca salió de ahí.</div>
+        <div class="escudo-af">La decisión importante.</div>
+        <div class="escudo-gl">«¿Recurrimos? ¿Firmamos el acuerdo?» El cliente necesita entender qué se juega y oírlo de su abogado. De nadie más.</div>
       </div>
     </div>
 
-    <div class="regla rv">
-      <p>El secreto profesional no se protege dejando de usar herramientas. Se protege sabiendo, punto por punto, qué hace cada una con la información.</p>
+    <div class="remate rv">
+      <p class="grande">El trato personal no se demuestra reenviando una factura. Se demuestra estando en los momentos que importan.</p>
+      <p>Cada minuto que no gastas en pasar información que ya estaba escrita es un minuto de cabeza despejada para la primera reunión, la mala noticia y la decisión. <strong>El sistema no te quita el trato con tu cliente: te devuelve el tiempo donde ese trato se juega de verdad.</strong></p>
     </div>
-
-    <p class="nota rv">Las medidas concretas, los plazos de conservación, el alcance del acceso y el listado de subencargados se fijan por escrito en el contrato de prestación de servicios y en el contrato de encargo del tratamiento, que prevalece sobre cualquier afirmación de este documento. Estas páginas no son asesoramiento jurídico en materia de protección de datos.</p>
   </div>
 </section>
 
