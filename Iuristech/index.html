@@ -400,20 +400,12 @@ button{cursor:pointer}
   flex:1;min-width:0;height:3.8em;border-radius:2em;background:var(--blanco);border:1px solid var(--borde-2);
   display:flex;align-items:center;padding:0 1.2em;overflow:hidden;font-size:1.25em;
 }
-.composer__field.is-overflow{justify-content:flex-end}
 .composer__ph{color:rgba(57,65,61,.8);white-space:nowrap}
-.composer__typed{white-space:nowrap;color:var(--marron)}
-.composer__typed::after{content:"";display:inline-block;width:1px;height:1.1em;margin-left:1px;vertical-align:-.18em;background:var(--vi);animation:caret 1s steps(1) infinite}
-.composer__field:not(.is-typing) .composer__typed{display:none}
-.composer__field.is-typing .composer__ph{display:none}
-@keyframes caret{50%{opacity:0}}
 .composer__send{
   width:4.6em;height:4.6em;border-radius:50%;background:var(--vi);display:grid;place-items:center;flex:none;
   transition:transform .25s var(--spring),background-color .3s;
 }
 .composer__send svg{width:1.9em;height:1.9em}
-.composer__field.is-typing + .composer__send{background:var(--vp);box-shadow:0 0 0 .3em rgba(181,154,98,.35)}
-.composer__send.is-press{transform:scale(.84)}
 
 .stage.is-paused *{animation-play-state:paused!important}
 
@@ -465,7 +457,7 @@ button{cursor:pointer}
 .seven__track{position:relative;margin-top:84px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 10px;list-style:none;padding:0}
 .seven__line,.seven__loop,.seven__runner{position:absolute;left:calc(100% / 14);right:calc(100% / 14)}
 .seven__line{top:22px;height:2px;background:var(--borde)}
-.seven__line::after{content:"";position:absolute;inset:0;background:var(--vi);transform:scaleX(0);transform-origin:left;transition:transform 1.8s var(--ease-io)}
+.seven__line::after{content:"";position:absolute;inset:0;background:var(--vi);transform:scaleX(0);transform-origin:left;transition:transform 2.6s var(--ease-io)}
 .seven.is-in .seven__line::after{transform:scaleX(1)}
 .seven__loop{
   top:-30px;height:40px;border:1.5px dashed var(--borde);border-bottom:0;border-radius:22px 22px 0 0;
@@ -480,7 +472,7 @@ button{cursor:pointer}
   content:"";position:absolute;top:0;left:0;width:10px;height:10px;margin-left:-5px;border-radius:50%;
   background:var(--oro);box-shadow:0 0 0 5px rgba(181,154,98,.2),0 0 18px 4px rgba(181,154,98,.45);opacity:0;
 }
-.seven.is-looping .seven__runner::before{animation:corre 5.6s linear infinite}
+.seven.is-looping .seven__runner::before{animation:corre 8.4s linear infinite}
 @keyframes corre{
   0%{left:0;opacity:0}3%{opacity:1}
   85.7%{left:100%;opacity:1}92%,100%{left:100%;opacity:0}
@@ -494,7 +486,7 @@ button{cursor:pointer}
 .step7__t{font-size:.9rem;font-weight:500;line-height:1.35;color:var(--marron);max-width:13ch}
 .js .seven .step7{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--i) * .22s + .2s)}
 .seven.is-in .step7{opacity:1;transform:none}
-.seven.is-looping .step7__n{animation:paso 5.6s ease-in-out infinite;animation-delay:calc(var(--i) * .8s)}
+.seven.is-looping .step7__n{animation:paso 8.4s ease-in-out infinite;animation-delay:calc(var(--i) * 1.2s)}
 @keyframes paso{
   0%{background:var(--marfil);color:var(--vi);box-shadow:0 0 0 0 rgba(11,59,46,0);transform:scale(1)}
   4%,12%{background:var(--vi);color:var(--marfil);box-shadow:0 0 0 7px rgba(11,59,46,.12);transform:scale(1.1)}
@@ -857,8 +849,8 @@ input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px var(--bla
                 </div>
               </div>
               <div class="composer">
-                <div class="composer__field" id="composerField"><span class="composer__ph">Escribe un mensaje</span><span class="composer__typed" id="composerTyped"></span></div>
-                <span class="composer__send" id="composerSend"><svg viewBox="0 0 24 24" fill="none" stroke="#F5F2EA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 20 4l-5 16-3.5-6.5z"/><path d="M11.5 13.5 20 4"/></svg></span>
+                <div class="composer__field"><span class="composer__ph">Escribe un mensaje</span></div>
+                <span class="composer__send"><svg viewBox="0 0 24 24" fill="none" stroke="#F5F2EA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 20 4l-5 16-3.5-6.5z"/><path d="M11.5 13.5 20 4"/></svg></span>
               </div>
               <div class="home-ind"></div>
             </div>
@@ -974,13 +966,13 @@ input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px var(--bla
     </div>
 
     <div class="result reveal" style="--d:.15s">
-      <p class="result__label">Al mes</p>
-      <p class="result__big"><span id="rHoras">33</span><small>h</small></p>
+      <p class="result__label">Al año</p>
+      <p class="result__big"><span id="rHoras">330</span><small>h</small></p>
       <div class="result__cards">
-        <p class="mini"><span class="mini__n" id="rJornadas">4,1</span><span class="mini__l">jornadas completas</span></p>
-        <p class="mini mini--gold"><span class="mini__n"><span id="rEuros">4950</span>&nbsp;€</span><span class="mini__l">de valor en tiempo</span></p>
+        <p class="mini"><span class="mini__n" id="rJornadas">41,3</span><span class="mini__l">jornadas completas</span></p>
+        <p class="mini mini--gold"><span class="mini__n"><span id="rEuros">49.500</span>&nbsp;€</span><span class="mini__l">de valor en tiempo</span></p>
       </div>
-      <p class="result__note">Estimación orientativa (22 días laborables, jornadas de 8 h). No es una promesa de ahorro.</p>
+      <p class="result__note">Estimación orientativa (220 días laborables al año, jornadas de 8 h). No es una promesa de ahorro.</p>
       <p class="sr-only" aria-live="polite" id="rLive"></p>
     </div>
   </div>
@@ -1317,7 +1309,6 @@ input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px var(--bla
      ========================================================= */
   (function () {
     var stage = $('#stage'), list = $('#chatList');
-    var field = $('#composerField'), typed = $('#composerTyped'), send = $('#composerSend');
     if (!stage || !list) return;
 
     // El guion se lee del propio HTML (que también sirve de versión estática)
@@ -1370,21 +1361,8 @@ input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px var(--bla
       return r;
     }
 
-    async function compose(text) {
-      field.classList.add('is-typing');
-      for (var i = 1; i <= text.length; i++) {
-        typed.textContent = text.slice(0, i);
-        field.classList.toggle('is-overflow', typed.offsetWidth > field.clientWidth - 24);
-        var ch = text.charAt(i - 1);
-        await wait(ch === ' ' ? 55 : (ch === ',' || ch === '.' || ch === '?') ? 140 : 32 + Math.random() * 38);
-      }
-      await wait(320);
-      send.classList.add('is-press');
-      await wait(150);
-      typed.textContent = '';
-      field.classList.remove('is-typing', 'is-overflow');
-      send.classList.remove('is-press');
-    }
+    // Tiempo para leer un mensaje: base + ~24 caracteres por segundo, con tope
+    function lectura(text) { return Math.min(6500, 1500 + text.length * 42); }
 
     async function reply(step) {
       var row = makeRow('row--d', '<div class="bubble bubble--d typing"><i></i><i></i><i></i></div>');
@@ -1407,18 +1385,18 @@ input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px var(--bla
         if (my !== token) return;
         var s = script[i];
         if (s.kind === 'c') {
-          await compose(s.text);
-          grow(makeRow('row--c', s.html));
-          await wait(650);
+          await wait(600);
+          grow(makeRow('row--c', s.html));               // aparece con rebote
+          await wait(lectura(s.text));
         } else if (s.kind === 'd') {
           await reply(s);
-          await wait(i === 5 ? 900 : 1500);
+          await wait(lectura(s.text));
         } else {
           var t = makeRow('row--tag', s.html);
           var tag = $('.tag', t);
           tag.classList.remove('is-lit');
           grow(t);
-          await wait(650);
+          await wait(800);
           tag.classList.add('is-lit');                 // se ilumina con pulso
         }
       }
@@ -1480,7 +1458,7 @@ input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px var(--bla
     var seven = $('#seven');
     if (reduced) { seven.classList.add('is-in'); return; }
     onEnter(seven, function () {
-      setTimeout(function () { seven.classList.add('is-looping'); }, 2000);
+      setTimeout(function () { seven.classList.add('is-looping'); }, 2800);
     });
   })();
 
@@ -1506,7 +1484,7 @@ input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px var(--bla
     }
     function calc(animate) {
       var c = +sC.value, m = +sM.value, v = +sV.value;
-      var h = c * m * 22 / 60, j = h / 8, e = h * v;
+      var h = c * m * 220 / 60, j = h / 8, e = h * v;
       vC.textContent = c;
       vM.innerHTML = m + '<small>min</small>';
       vV.innerHTML = v + '<small>€</small>';
@@ -1529,7 +1507,7 @@ input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px var(--bla
       }
       clearTimeout(liveT);
       liveT = setTimeout(function () {
-        live.textContent = 'Al mes, ' + f0.format(Math.round(h)) + ' horas: ' + f1.format(j) + ' jornadas completas y ' + f0.format(Math.round(e)) + ' euros de valor en tiempo.';
+        live.textContent = 'Al año, ' + f0.format(Math.round(h)) + ' horas: ' + f1.format(j) + ' jornadas completas y ' + f0.format(Math.round(e)) + ' euros de valor en tiempo.';
       }, 700);
     }
     [sC, sM, sV].forEach(function (s) { s.addEventListener('input', function () { calc(true); }); });
