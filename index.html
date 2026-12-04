@@ -274,7 +274,7 @@ button{cursor:pointer}
 
 .phone{
   --pf:10px;font-size:var(--pf);
-  position:relative;width:30em;height:62em;border-radius:5.5em;
+  position:relative;width:30em;height:64em;border-radius:5.5em;
   transform-style:preserve-3d;will-change:transform;
   --gx:50%;
 }
@@ -333,7 +333,7 @@ button{cursor:pointer}
 
 /* App de mensajería neutra */
 .app__head{
-  display:flex;align-items:center;gap:1.1em;padding:4.6em 1.5em 1.15em;background:var(--vi);color:var(--marfil);
+  display:flex;align-items:center;gap:1.1em;padding:4.2em 1.5em .9em;background:var(--vi);color:var(--marfil);
   box-shadow:0 .1em .6em rgba(6,42,33,.25);position:relative;z-index:2;
 }
 .app__back{width:1.2em;height:1.8em;opacity:.8;flex:none}
@@ -352,16 +352,13 @@ button{cursor:pointer}
 }
 .chat__list{
   position:absolute;inset:0;padding:1em 1.2em .9em;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;
-  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 2.4em);mask-image:linear-gradient(to bottom,transparent 0,#000 2.4em);
-  transition:opacity .5s ease;
 }
-.chat__list.is-fading{opacity:0}
-.row{display:flex;flex:none;transition:height .38s var(--ease)}
+.row{display:flex;flex:none}
 .row--c{justify-content:flex-end}
 .row--d{justify-content:flex-start}
 .row--tag{justify-content:center}
 .bubble{
-  max-width:80%;margin-top:.6em;padding:.8em 1.05em .55em;font-size:1.3em;line-height:1.4;border-radius:1.25em;
+  max-width:88%;margin-top:.42em;padding:.68em .92em .46em;font-size:1.2em;line-height:1.4;border-radius:1.25em;
   box-shadow:0 .08em .15em rgba(43,27,20,.08);
 }
 .bubble p{display:inline}
@@ -371,8 +368,8 @@ button{cursor:pointer}
 .bubble--d{background:var(--blanco);color:var(--marron);border:1px solid var(--borde-2);border-bottom-left-radius:.35em}
 .bubble--d strong{color:var(--vi)}
 .tag{
-  margin-top:1em;display:inline-flex;align-items:center;gap:.5em;padding:.55em 1.1em;border-radius:2em;
-  font-size:1.08em;font-weight:500;color:var(--vi);background:rgba(11,59,46,.08);border:1px solid rgba(11,59,46,.22);
+  margin-top:.6em;display:inline-flex;align-items:center;gap:.5em;padding:.55em 1.1em;border-radius:2em;
+  font-size:1.02em;font-weight:500;color:var(--vi);background:rgba(11,59,46,.08);border:1px solid rgba(11,59,46,.22);
 }
 .tag svg{width:1.1em;height:1.1em}
 .tag.is-lit{background:var(--vi);color:var(--marfil);border-color:var(--vi);animation:pulsoTag 2.6s ease-out .2s infinite}
@@ -380,22 +377,9 @@ button{cursor:pointer}
 .tag{transition:background-color .6s ease,color .6s ease,border-color .6s ease}
 
 /* Entradas de mensajes */
-.row.is-new .bubble--c{animation:enviar .55s var(--spring) both;transform-origin:100% 100%}
-.row.is-new .bubble--d{animation:recibir .5s var(--ease) both;transform-origin:0 100%}
-.row.is-new .tag{animation:recibir .5s var(--ease) both;transform-origin:50% 100%}
-.row.is-new .tag.is-lit{animation:pulsoTag 2.6s ease-out .2s infinite}
-@keyframes enviar{0%{opacity:0;transform:translateY(1.2em) scale(.62)}60%{opacity:1;transform:translateY(-.15em) scale(1.035)}100%{opacity:1;transform:none}}
-@keyframes recibir{from{opacity:0;transform:translateY(.8em) scale(.94)}to{opacity:1;transform:none}}
-.bubble.is-swap > *{animation:aparecer .35s ease both}
-@keyframes aparecer{from{opacity:0}to{opacity:1}}
 
-.typing{display:inline-flex;gap:.38em;align-items:center;padding:1.05em 1.15em}
-.typing i{width:.5em;height:.5em;border-radius:50%;background:var(--vi);opacity:.35;animation:punto 1.1s ease-in-out infinite}
-.typing i:nth-child(2){animation-delay:.16s}
-.typing i:nth-child(3){animation-delay:.32s}
-@keyframes punto{0%,60%,100%{transform:translateY(0);opacity:.3}30%{transform:translateY(-.4em);opacity:.9}}
 
-.composer{display:flex;align-items:center;gap:.7em;padding:.85em 1.1em 2.75em;background:var(--marfil);border-top:1px solid var(--borde-2)}
+.composer{display:flex;align-items:center;gap:.7em;padding:.7em 1.1em 2.3em;background:var(--marfil);border-top:1px solid var(--borde-2)}
 .composer__field{
   flex:1;min-width:0;height:3.8em;border-radius:2em;background:var(--blanco);border:1px solid var(--borde-2);
   display:flex;align-items:center;padding:0 1.2em;overflow:hidden;font-size:1.25em;
@@ -407,7 +391,6 @@ button{cursor:pointer}
 }
 .composer__send svg{width:1.9em;height:1.9em}
 
-.stage.is-paused *{animation-play-state:paused!important}
 
 /* =========================================================
    El problema
@@ -1308,108 +1291,9 @@ input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px var(--bla
      Chat del móvil
      ========================================================= */
   (function () {
-    var stage = $('#stage'), list = $('#chatList');
-    if (!stage || !list) return;
-
-    // El guion se lee del propio HTML (que también sirve de versión estática)
-    var script = $$('.row', list).map(function (r) {
-      if (r.classList.contains('row--tag')) return { kind: 'tag', html: r.innerHTML };
-      var c = r.classList.contains('row--c');
-      var b = $('.bubble', r);
-      return { kind: c ? 'c' : 'd', text: $('p', b).textContent, html: b.outerHTML };
-    });
-    if (reduced) return; // versión estática completa
-
-    var paused = false, onScreen = true, token = 0;
-    function syncPause() {
-      paused = !onScreen || document.hidden;
-      stage.classList.toggle('is-paused', paused);
-    }
-    new IntersectionObserver(function (en) {
-      onScreen = en[en.length - 1].isIntersecting;
-      syncPause();
-    }, { threshold: 0.05 }).observe(stage);
-    document.addEventListener('visibilitychange', syncPause);
-
-    function wait(ms) {
-      return new Promise(function (res) {
-        var left = ms, last = performance.now();
-        function tick(now) {
-          if (!paused) left -= (now - last);
-          last = now;
-          if (left <= 0) res(); else requestAnimationFrame(tick);
-        }
-        requestAnimationFrame(tick);
-      });
-    }
-    function settle(row) {
-      setTimeout(function () { row.style.height = ''; }, 420);
-    }
-    function grow(row) {
-      row.classList.add('is-new');
-      list.appendChild(row);
-      var h = row.scrollHeight;
-      row.style.height = '0px';
-      void row.offsetHeight;
-      row.style.height = h + 'px';
-      settle(row);
-    }
-    function makeRow(cls, html) {
-      var r = document.createElement('div');
-      r.className = 'row ' + cls;
-      r.innerHTML = html;
-      return r;
-    }
-
-    // Tiempo para leer un mensaje: base + ~24 caracteres por segundo, con tope
-    function lectura(text) { return Math.min(6500, 1500 + text.length * 42); }
-
-    async function reply(step) {
-      var row = makeRow('row--d', '<div class="bubble bubble--d typing"><i></i><i></i><i></i></div>');
-      grow(row);
-      await wait(800 + Math.random() * 400);           // «escribiendo…» 0,8–1,2 s
-      var h0 = row.offsetHeight;
-      row.style.height = h0 + 'px';
-      row.innerHTML = step.html;
-      $('.bubble', row).classList.add('is-swap');
-      var h1 = row.scrollHeight;
-      void row.offsetHeight;
-      row.style.height = h1 + 'px';
-      settle(row);
-    }
-
-    async function play(my) {
-      list.innerHTML = '';
-      await wait(700);
-      for (var i = 0; i < script.length; i++) {
-        if (my !== token) return;
-        var s = script[i];
-        if (s.kind === 'c') {
-          await wait(600);
-          grow(makeRow('row--c', s.html));               // aparece con rebote
-          await wait(lectura(s.text));
-        } else if (s.kind === 'd') {
-          await reply(s);
-          await wait(lectura(s.text));
-        } else {
-          var t = makeRow('row--tag', s.html);
-          var tag = $('.tag', t);
-          tag.classList.remove('is-lit');
-          grow(t);
-          await wait(800);
-          tag.classList.add('is-lit');                 // se ilumina con pulso
-        }
-      }
-      await wait(4200);                                  // pausa final
-      list.classList.add('is-fading');
-      await wait(600);
-      list.innerHTML = '';
-      list.classList.remove('is-fading');
-    }
-    (async function loop() {
-      var my = ++token;
-      while (my === token) { await play(my); }
-    })();
+    // La conversación está fija en el HTML; aquí solo se anima el móvil
+    var stage = $('#stage');
+    if (!stage) return;
 
     /* Inclinación 3D siguiendo el ratón (solo escritorio) */
     var phone = $('#phone');
