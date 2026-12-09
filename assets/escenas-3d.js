@@ -1,8 +1,7 @@
 /* Iuristech · capa 3D (Three.js 0.160.0, cargado con el importmap del <head>)
-   Escenas: hero (columnata), Qué cambia (flujo), tarjetas, Cómo trabajamos (pasos),
-   calculadora (jornadas) y preguntas (logo) en un lienzo compartido, y contacto (puerta). */
+   Escenas: hero (columnata), tarjetas de Qué cambia, Cómo trabajamos (pasos),
+   calculadora (jornadas, en un lienzo compartido) y contacto (el despacho se enciende). */
 import * as THREE from 'three';
-import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 /* ¿Hay WebGL? Sin él se quitan los lienzos y los huecos, y la web queda como antes */
@@ -12,7 +11,7 @@ const WEBGL = (() => {
 })();
 if (!WEBGL) {
   document.documentElement.classList.add('no-3d');
-  document.querySelectorAll('#hero3d, #door3d, .slot, #flow').forEach(el => el.remove());
+  document.querySelectorAll('#hero3d, #contact3d, .slot').forEach(el => el.remove());
 }
 
 /* ---------- Arranque diferido ----------
@@ -44,27 +43,20 @@ const C = (() => {
     // derivados (verdes de apoyo y luces)
     STONE: 0x1D604B,       // columnas
     FLOOR: 0x08301F,       // suelo de los pasillos
-    WALL: 0x0E4334,        // muro de la puerta
+    WALL: 0x0E4334,        // fachada del despacho
     DAYS_FLOOR: 0x0E3F31,  // base de los bloques de la calculadora
-    DONE: 0x0E5A43,        // disco "Respondidas"
-    ROUTINE: 0x7FC4A6,     // fichas rutinarias al salir del aro
     BACKLIGHT: 0x4FAE88,   // luz verde al fondo del hero
-    SKY: 0xFFF8EA,         // luz de cielo
     WARM: 0xFFF4DE,        // luz principal cálida
-    LOGO_LIGHT: 0xFFF1D0,  // luz frontal del logo
-    LOGO_GLOW: 0x3A2A0C,   // brillo propio del logo
     LIGHT: 0xFFFFFF
   };
 })();
-const css = hex => '#' + new THREE.Color(hex).getHexString();
-const rgb = hex => { const c = new THREE.Color(hex); return [c.r, c.g, c.b].map(v => Math.round(v * 255)).join(','); };
 
-/* ================= Hero, Qué cambia, tarjetas y pasos ================= */
+/* ================= Hero, tarjetas y pasos ================= */
 {
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(pointer: fine)').matches;
 const small = () => innerWidth < 700;
-const { GOLD, GOLD_C, VP, IVORY } = C;
+const { GOLD, GOLD_C, VP } = C;
 
 function makeRenderer(canvas) {
   try {
@@ -172,110 +164,6 @@ function hero() {
 }
 afterLoad(hero);
 
-/* ================= QUÉ CAMBIA · versión simple ================= */
-function flow() {
-  const fig = document.getElementById('flow');
-  const canvas = document.getElementById('flow3d');
-  if (!fig || !canvas) return;
-  const renderer = makeRenderer(canvas);
-  if (!renderer) { fig.remove(); return; }
-
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 80);
-  scene.add(new THREE.HemisphereLight(C.SKY, C.VI, 1.2));
-  const key = new THREE.DirectionalLight(C.WARM, 1.3); key.position.set(-2, 5, 9); scene.add(key);
-
-  const goldM = new THREE.MeshStandardMaterial({ color: C.GOLD_METAL, metalness: 0.7, roughness: 0.3 });
-  const cIvory = new THREE.Color(IVORY), cGreen = new THREE.Color(C.ROUTINE), cGold = new THREE.Color(C.GOLD_METAL);
-
-  // el sistema: un solo aro dorado
-  const RING_X = -1;
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(1.15, 0.06, 20, 120), goldM);
-  ring.position.x = RING_X; ring.rotation.y = 0.5; scene.add(ring);
-
-  // dos caminos, dibujados muy suaves para que se entienda el recorrido
-  const ROUTINE = new THREE.CatmullRomCurve3([new THREE.Vector3(-7, 0, 0), new THREE.Vector3(RING_X, 0, 0), new THREE.Vector3(2, 0, 0), new THREE.Vector3(5, 0, 0)]);
-  const LEGAL = new THREE.CatmullRomCurve3([new THREE.Vector3(-7, 0, 0), new THREE.Vector3(RING_X, 0, 0), new THREE.Vector3(1.4, 0.35, 0), new THREE.Vector3(3, 1.9, 0), new THREE.Vector3(4, 2.4, 0)]);
-  const guide = c => { const g = new THREE.BufferGeometry().setFromPoints(c.getPoints(120)); return new THREE.Line(g, new THREE.LineBasicMaterial({ color: GOLD_C, transparent: true, opacity: 0.18 })); };
-  scene.add(guide(ROUTINE), guide(LEGAL));
-
-  // destinos: dos discos con un icono claro
-  function disc(color, draw) {
-    const c = document.createElement('canvas'); c.width = c.height = 256;
-    const g = c.getContext('2d'); g.fillStyle = color; g.beginPath(); g.arc(128, 128, 124, 0, 7); g.fill(); draw(g);
-    const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
-    const m = new THREE.Mesh(new THREE.CircleGeometry(0.62, 64), new THREE.MeshBasicMaterial({ map: tx, transparent: true }));
-    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.66, 0.025, 10, 80), goldM); m.add(rim);
-    return m;
-  }
-  const done = disc(css(C.DONE), g => { g.strokeStyle = css(IVORY); g.lineWidth = 20; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(80, 132); g.lineTo(114, 166); g.lineTo(178, 96); g.stroke(); });
-  done.position.set(5.6, 0, 0); scene.add(done);
-  const lawyer = disc(css(GOLD), g => { g.fillStyle = css(VP); g.beginPath(); g.arc(128, 98, 30, 0, 7); g.fill(); g.beginPath(); g.ellipse(128, 178, 54, 38, 0, Math.PI, 0); g.fill(); });
-  lawyer.position.set(4.6, 2.4, 0); scene.add(lawyer);
-
-  // consultas: fichas lisas, sin texto
-  const shp = new THREE.Shape(); { const w = 0.9, h = 0.56, r = 0.12, x = -w / 2, y = -h / 2;
-    shp.moveTo(x + r, y); shp.lineTo(x + w - r, y); shp.quadraticCurveTo(x + w, y, x + w, y + r); shp.lineTo(x + w, y + h - r); shp.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-    shp.lineTo(x + r, y + h); shp.quadraticCurveTo(x, y + h, x, y + h - r); shp.lineTo(x, y + r); shp.quadraticCurveTo(x, y, x + r, y); }
-  const cardG = new THREE.ExtrudeGeometry(shp, { depth: 0.06, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 2 });
-  cardG.center();
-  const M = 9, cards = [];
-  for (let i = 0; i < M; i++) {
-    const mat = new THREE.MeshStandardMaterial({ color: IVORY, roughness: 0.5, transparent: true });
-    const mesh = new THREE.Mesh(cardG, mat); scene.add(mesh);
-    cards.push({ mesh, mat, legal: i % 4 === 3, ph: i / M, arrived: false });
-  }
-
-  const labs = [...fig.querySelectorAll('.flow__lab')].map(el => ({ el, v: new THREE.Vector3(...el.dataset.a.split(',').map(Number)) }));
-  const tmp = new THREE.Vector3();
-  let w = 0, h = 0;
-  function resize() { w = fig.clientWidth; h = fig.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
-  new ResizeObserver(resize).observe(fig); resize();
-
-  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  const PERIOD = 10;
-  const ringU = { r: 6 / ROUTINE.getLength(), l: 6 / LEGAL.getLength() };   // punto en que se cruza el aro
-  let running = false, last = performance.now(), t = reduced ? 3.3 : 0, pulseD = 0, pulseL = 0;
-  function frame(now) {
-    const dt = Math.max(0, Math.min((now - last) / 1000, 0.05)); last = now; if (!reduced) t += dt;
-    const aspect = w / Math.max(h, 1), tan = Math.tan(THREE.MathUtils.degToRad(15));
-    const dist = Math.max(7.2 / (tan * aspect), 3.6 / tan);
-    camera.position.set(0.8, 1.6, dist); camera.lookAt(-0.6, 0.85, 0);
-
-    ring.rotation.z = reduced ? 0 : t * 0.4;
-    pulseD *= 0.92; pulseL *= 0.92;
-    done.scale.setScalar(1 + pulseD * 0.18); lawyer.scale.setScalar(1 + pulseL * 0.18);
-
-    for (const c of cards) {
-      const u = ((t / PERIOD) + c.ph) % 1;
-      const curve = c.legal ? LEGAL : ROUTINE;
-      curve.getPointAt(u, c.mesh.position);
-      const past = clamp((u - (c.legal ? ringU.l : ringU.r)) / 0.06, 0, 1);
-      c.mat.color.copy(cIvory).lerp(c.legal ? cGold : cGreen, past);
-      const s = u > 0.9 ? Math.max(0, 1 - (u - 0.9) / 0.1) : 1;
-      c.mesh.scale.setScalar(s);
-      c.mat.opacity = Math.min(u * 10, 1);
-      c.mesh.rotation.set(0, 0, c.legal ? past * 0.35 : 0);
-      if (u > 0.97 && !c.arrived) { c.arrived = true; if (c.legal) pulseL = 1; else pulseD = 1; }
-      if (u < 0.5) c.arrived = false;
-    }
-    for (const lb of labs) {
-      tmp.copy(lb.v).project(camera);
-      const hw = lb.el.offsetWidth / 2 + 10, hh = lb.el.offsetHeight / 2 + 10;
-      lb.el.style.left = clamp((tmp.x + 1) / 2 * w, hw, w - hw).toFixed(1) + 'px';
-      lb.el.style.top = clamp((1 - tmp.y) / 2 * h, hh, h - hh).toFixed(1) + 'px';
-    }
-    renderer.render(scene, camera);
-    if (running && !reduced) requestAnimationFrame(frame);
-  }
-  if (reduced) { frame(performance.now()); fig.classList.add('on'); return; }
-  visibility(fig, v => {
-    if (v) fig.classList.add('on');
-    if (v && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); } else if (!v) running = false;
-  });
-}
-whenNear(document.getElementById('flow'), flow);
-
 /* ================= Tarjetas con inclinación 3D ================= */
 if (fine && !reduced) {
   document.querySelectorAll('#que-cambia .card').forEach(card => {
@@ -301,11 +189,11 @@ if (fine && !reduced) {
 }
 }
 
-/* ================= Calculadora, preguntas y contacto ================= */
+/* ================= Calculadora y contacto ================= */
 {
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const narrow = () => innerWidth < 700;
-const { GOLD, GOLD_C, VP, VI, IVORY, WHITE } = C;
+const { GOLD, GOLD_C, VP, VI, IVORY } = C;
 const clamp01 = v => Math.max(0, Math.min(1, v));
 const smooth = (a, b, v) => { const x = clamp01((v - a) / (b - a)); return x * x * (3 - 2 * x); };
 const ease = x => 1 - Math.pow(1 - clamp01(x), 3);
@@ -315,7 +203,7 @@ const prog = r => clamp01((innerHeight - r.top) / (innerHeight + r.height));
 let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 
 function shared() {
-/* ---------- lienzo compartido: una sola GPU para cuatro escenas ---------- */
+/* ---------- lienzo compartido: un solo contexto WebGL para las escenas en hueco ---------- */
 const ov = document.createElement('canvas');
 ov.className = 'ov3d'; ov.setAttribute('aria-hidden', 'true');
 document.body.appendChild(ov);
@@ -330,18 +218,6 @@ R.outputColorSpace = THREE.SRGBColorSpace;
 R.setClearColor(0x000000, 0); R.autoClear = false;   // fondo transparente; cada escena se dibuja en su hueco
 const env = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), 0.04).texture;
 
-const gold = new THREE.MeshStandardMaterial({ color: C.GOLD_METAL, metalness: 0.8, roughness: 0.3, envMapIntensity: 1.5 });
-const goldSoft = new THREE.MeshStandardMaterial({ color: GOLD_C, metalness: 0.6, roughness: 0.35 });
-const green = new THREE.MeshStandardMaterial({ color: VI, metalness: 0.2, roughness: 0.45 });
-const ivory = new THREE.MeshStandardMaterial({ color: WHITE, metalness: 0.05, roughness: 0.5 });
-
-function blob(opacity) { // sombra de contacto suave, sin shadow maps
-  const c = document.createElement('canvas'); c.width = c.height = 128;
-  const g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 4, 64, 64, 64);
-  gr.addColorStop(0, `rgba(${rgb(VP)},${opacity})`); gr.addColorStop(1, `rgba(${rgb(VP)},0)`);
-  g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
-  return new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false });
-}
 function baseScene(fov) {
   const scene = new THREE.Scene(); scene.environment = env;
   const cam = new THREE.PerspectiveCamera(fov, 1, 0.1, 100);
@@ -351,7 +227,7 @@ function baseScene(fov) {
 }
 const scenes = [];
 
-/* ===== 2 · CALCULADORA — un bloque por cada jornada perdida ===== */
+/* ===== CALCULADORA — un bloque por cada jornada perdida ===== */
 (function days() {
   const el = document.querySelector('.slot--days'); if (!el) return;
   const { scene, cam } = baseScene(30);
@@ -403,38 +279,6 @@ const scenes = [];
   } });
 })();
 
-/* ===== 4 · PREGUNTAS — el logo de Iuristech en oro, girando ===== */
-(function logo() {
-  const el = document.querySelector('.slot--logo'); if (!el) return;
-  const d = document.querySelector('#logo-iuristech path'); if (!d) { el.remove(); return; }
-  const { scene, cam } = baseScene(30);
-  const data = new SVGLoader().parse(`<svg xmlns="http://www.w3.org/2000/svg"><path d="${d.getAttribute('d')}"/></svg>`);
-  const shapes = data.paths.flatMap(pp => SVGLoader.createShapes(pp));
-  const geo = new THREE.ExtrudeGeometry(shapes, { depth: 26, bevelEnabled: true, bevelThickness: 3, bevelSize: 2, bevelSegments: 4, curveSegments: 6 });
-  geo.center(); geo.scale(0.011, -0.011, 0.011);
-  const front = new THREE.DirectionalLight(C.LOGO_LIGHT, 2.2); front.position.set(-2, 3, 8); scene.add(front);
-  const logoGold = gold.clone(); logoGold.color.setHex(GOLD_C); logoGold.roughness = 0.3; logoGold.metalness = 0.5; logoGold.emissive = new THREE.Color(C.LOGO_GLOW); logoGold.emissiveIntensity = 0.35;
-  const mark = new THREE.Mesh(geo, logoGold); const holder = new THREE.Group(); holder.add(mark); scene.add(holder);
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(2.25, 0.012, 8, 160), goldSoft); ring.rotation.x = Math.PI / 2.3; scene.add(ring);
-  const sh = new THREE.Mesh(new THREE.CircleGeometry(1.6, 32), blob(0.18)); sh.rotation.x = -Math.PI / 2; sh.position.y = -2; scene.add(sh);
-  // motas que orbitan
-  const P = 70, pg = new THREE.BufferGeometry(), pa = new Float32Array(P * 3), ph = [];
-  for (let i = 0; i < P; i++) ph.push([rnd() * Math.PI * 2, 1.7 + rnd() * 0.9, (rnd() - 0.5) * 2.4, 0.15 + rnd() * 0.3]);
-  pg.setAttribute('position', new THREE.BufferAttribute(pa, 3));
-  scene.add(new THREE.Points(pg, new THREE.PointsMaterial({ color: GOLD, size: 0.06, transparent: true, opacity: 0.8 })));
-  let spin = 0, vel = 0;
-  document.querySelectorAll('.acc__btn').forEach(b => b.addEventListener('click', () => { vel += Math.PI * 2.2; }));   // cada pregunta abierta, una vuelta
-  scenes.push({ el, scene, cam, update(t, p, dt) {
-    vel *= 0.94; spin += vel * dt;
-    holder.rotation.y = (reduced ? 0.5 : t * 0.6) + spin;   // gira siempre sobre su eje, sin depender del scroll
-    holder.position.y = reduced ? 0 : Math.sin(t * 1.1) * 0.08;
-    ring.rotation.z = t * 0.2;
-    for (let i = 0; i < P; i++) { const [a, r, y, s] = ph[i]; const aa = a + (reduced ? 0 : t * s); pa[i * 3] = Math.cos(aa) * r; pa[i * 3 + 1] = y; pa[i * 3 + 2] = Math.sin(aa) * r; }
-    pg.attributes.position.needsUpdate = true;
-    cam.position.set(0, 0.6, 7.6); cam.lookAt(0, 0, 0);
-  } });
-})();
-
 /* ---------- bucle compartido ---------- */
 let W = 0, H = 0;
 function size() { W = ov.clientWidth; H = ov.clientHeight; R.setSize(W, H, false); }
@@ -469,67 +313,167 @@ if (reduced) { addEventListener('scroll', () => requestAnimationFrame(draw), { p
 const sharedOnce = once(shared);
 document.querySelectorAll('.slot').forEach(el => whenNear(el, sharedOnce));
 
-/* ===== 5 · CONTACTO — al final del pasillo, la puerta se abre ===== */
-function door() {
-  const canvas = document.getElementById('door3d'), section = document.getElementById('contacto');
+/* ===== CONTACTO — el despacho se enciende =====
+   La fachada de un despacho (escalinata y pórtico, con las columnas del logo y del hero).
+   Al llegar a la sección, los bordes dorados de los escalones se iluminan de abajo arriba,
+   se enciende el interior y unas pocas consultas suben la escalera y entran por la puerta. */
+function despacho() {
+  const canvas = document.getElementById('contact3d'), section = document.getElementById('contacto');
   if (!canvas || !section) return;
   let r;
   try { r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { canvas.remove(); return; }
   r.setPixelRatio(Math.min(devicePixelRatio, narrow() ? 1.5 : 1.75)); r.outputColorSpace = THREE.SRGBColorSpace;
-  const scene = new THREE.Scene(); scene.fog = new THREE.FogExp2(VP, 0.04);
-  const cam = new THREE.PerspectiveCamera(40, 1, 0.1, 120);
-  const stone = new THREE.MeshStandardMaterial({ color: C.STONE, roughness: 0.5, metalness: 0.25, flatShading: true });
+  const scene = new THREE.Scene(); scene.fog = new THREE.FogExp2(VP, 0.032);
+  const cam = new THREE.PerspectiveCamera(40, 1, 0.1, 140);
+
+  const stone = new THREE.MeshStandardMaterial({ color: C.STONE, roughness: 0.55, metalness: 0.2, flatShading: true });
+  const wallM = new THREE.MeshStandardMaterial({ color: C.WALL, roughness: 0.75, metalness: 0.1, flatShading: true });
   const trim = new THREE.MeshStandardMaterial({ color: GOLD, roughness: 0.32, metalness: 0.85 });
-  const shaftG = new THREE.CylinderGeometry(0.34, 0.39, 5.6, 22), baseG = new THREE.BoxGeometry(1.05, 0.24, 1.05), abG = new THREE.BoxGeometry(1.1, 0.2, 1.1);
-  for (let i = 0; i < 6; i++) for (const x of [-3.4, 3.4]) {
-    const z = 6 - i * 3.4;
-    const s = new THREE.Mesh(shaftG, stone); s.position.set(x, 3.05, z); scene.add(s);
-    const b = new THREE.Mesh(baseG, stone); b.position.set(x, 0.12, z); scene.add(b);
-    const a = new THREE.Mesh(abG, trim); a.position.set(x, 6.0, z); scene.add(a);
+  const add = (geo, mat, x, y, z, parent = scene) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); parent.add(m); return m; };
+
+  // suelo con la retícula dorada de las otras escenas
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.MeshStandardMaterial({ color: C.FLOOR, roughness: 0.85, metalness: 0.1 }));
+  floor.rotation.x = -Math.PI / 2; floor.position.z = 10; scene.add(floor);
+  const grid = new THREE.GridHelper(80, 56, GOLD, GOLD); grid.material.transparent = true; grid.material.opacity = 0.08; grid.position.set(0, 0.01, 10); scene.add(grid);
+
+  // escalinata: cada escalón con su arista dorada, que se enciende al llegar
+  const STEPS = 6, RISE = 0.3, RUN = 0.85, FRONT = 4.6;
+  const edges = [];
+  for (let i = 0; i < STEPS; i++) {
+    const wdt = 21 - i * 0.5, z = FRONT - i * RUN, y = i * RISE + RISE / 2;
+    add(new THREE.BoxGeometry(wdt, RISE, 1.2 + (STEPS - 1 - i) * RUN), stone, 0, y, z - (STEPS - 1 - i) * RUN / 2 - 0.6 + 0.6);
+    const em = new THREE.MeshBasicMaterial({ color: GOLD, transparent: true, opacity: 1 });
+    add(new THREE.BoxGeometry(wdt, 0.035, 0.035), em, 0, (i + 1) * RISE + 0.01, z + 0.6);
+    edges.push(em);
   }
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 60), new THREE.MeshStandardMaterial({ color: C.FLOOR, roughness: 0.8 }));
-  floor.rotation.x = -Math.PI / 2; floor.position.z = -10; scene.add(floor);
-  const grid = new THREE.GridHelper(40, 30, GOLD, GOLD); grid.material.transparent = true; grid.material.opacity = 0.1; grid.position.z = -10; scene.add(grid);
-  // muro y puerta al fondo
-  const DZ = -13;
-  const wallM = new THREE.MeshStandardMaterial({ color: C.WALL, roughness: 0.7 });
-  const wl = new THREE.Mesh(new THREE.BoxGeometry(8, 8, 0.6), wallM); wl.position.set(-5.6, 4, DZ); scene.add(wl);
-  const wr = wl.clone(); wr.position.x = 5.6; scene.add(wr);
-  const wt = new THREE.Mesh(new THREE.BoxGeometry(3.4, 2.4, 0.6), wallM); wt.position.set(0, 6.8, DZ); scene.add(wt);
-  const fr = new THREE.Group();
-  [[-1.65, 2.8, 0.12, 5.6], [1.65, 2.8, 0.12, 5.6], [0, 5.6, 3.42, 0.12]].forEach(([x, y, w, h]) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.7), trim); m.position.set(x, y, DZ); fr.add(m); });
-  scene.add(fr);
-  const light = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 5.6), new THREE.MeshBasicMaterial({ color: GOLD_C })); light.position.set(0, 2.8, DZ - 0.35); scene.add(light);
-  const doorM = new THREE.MeshStandardMaterial({ color: VI, roughness: 0.4, metalness: 0.4 });
-  const leaves = [-1, 1].map(side => {
-    const hinge = new THREE.Group(); hinge.position.set(side * 1.6, 0, DZ + 0.05);
-    const leaf = new THREE.Mesh(new THREE.BoxGeometry(1.6, 5.5, 0.14), doorM); leaf.position.set(-side * 0.8, 2.78, 0); hinge.add(leaf);
-    const knob = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 10), trim); knob.position.set(-side * 1.42, 2.7, 0.1); hinge.add(knob);
-    for (const y of [1.2, 4.3]) { const p = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.04, 0.02), trim); p.position.set(-side * 0.8, y, 0.08); hinge.add(p); }
-    scene.add(hinge); return { hinge, side };
-  });
-  scene.add(new THREE.AmbientLight(GOLD_C, 0.35));
-  const sun = new THREE.DirectionalLight(GOLD_C, 0.9); sun.position.set(5, 10, 6); scene.add(sun);
-  const flood = new THREE.PointLight(GOLD_C, 0, 30, 1.2); flood.position.set(0, 3, DZ + 1.5); scene.add(flood);
-  const P = narrow() ? 200 : 420, pa = new Float32Array(P * 3), sp = [];
-  for (let i = 0; i < P; i++) { pa[i * 3] = (Math.random() - 0.5) * 12; pa[i * 3 + 1] = Math.random() * 7; pa[i * 3 + 2] = 8 - Math.random() * 22; sp.push(0.08 + Math.random() * 0.2); }
+  const TOP = STEPS * RISE, PZ = FRONT - (STEPS - 1) * RUN - 0.2;   // nivel y frente del pórtico
+  add(new THREE.BoxGeometry(19, 0.2, 7.5), stone, 0, TOP + 0.1, PZ - 3.6);
+
+  // columnas (mismo perfil que en el hero)
+  const shaftG = new THREE.CylinderGeometry(0.34, 0.39, 5.6, 22, 1), baseG = new THREE.BoxGeometry(1.05, 0.24, 1.05);
+  const torusG = new THREE.CylinderGeometry(0.5, 0.52, 0.18, 28), capG = new THREE.CylinderGeometry(0.47, 0.36, 0.3, 28);
+  const abacusG = new THREE.BoxGeometry(1.1, 0.2, 1.1), ringG = new THREE.TorusGeometry(0.4, 0.025, 8, 40);
+  const COLS = [-7.5, -4.5, -1.5, 1.5, 4.5, 7.5], CZ = PZ - 0.9, B = TOP + 0.2;
+  for (const x of COLS) {
+    add(baseG, stone, x, B + 0.12, CZ); add(torusG, stone, x, B + 0.33, CZ); add(shaftG, stone, x, B + 3.22, CZ);
+    const ring = add(ringG, trim, x, B + 5.95, CZ); ring.rotation.x = Math.PI / 2;
+    add(capG, stone, x, B + 6.12, CZ); add(abacusG, trim, x, B + 6.36, CZ);
+  }
+  // entablamento y frontón con perfil dorado
+  const EY = B + 6.46;
+  add(new THREE.BoxGeometry(17.6, 0.62, 1.5), stone, 0, EY + 0.31, CZ);
+  add(new THREE.BoxGeometry(17.8, 0.05, 1.56), trim, 0, EY + 0.02, CZ);
+  add(new THREE.BoxGeometry(18.2, 0.32, 1.7), stone, 0, EY + 0.78, CZ);
+  const PW = 9.1, PH = 2.5, tri = new THREE.Shape(); tri.moveTo(-PW, 0); tri.lineTo(PW, 0); tri.lineTo(0, PH); tri.closePath();
+  const ped = new THREE.Mesh(new THREE.ExtrudeGeometry(tri, { depth: 1.3, bevelEnabled: false }), stone);
+  ped.position.set(0, EY + 0.94, CZ - 0.65); scene.add(ped);
+  const rake = Math.hypot(PW, PH), ang = Math.atan2(PH, PW);
+  [-1, 1].forEach(sd => { const m = add(new THREE.BoxGeometry(rake, 0.06, 0.06), trim, sd * PW / 2, EY + 0.94 + PH / 2, CZ + 0.68); m.rotation.z = -sd * ang; });
+  add(new THREE.BoxGeometry(PW * 2, 0.06, 0.06), trim, 0, EY + 0.95, CZ + 0.68);
+
+  // fachada interior: puerta y ventanas que se encienden
+  const WZ = CZ - 3.2;
+  add(new THREE.BoxGeometry(17, 6.6, 0.5), wallM, 0, B + 3.3, WZ);
+  const lit = (w, h, x, y) => {
+    const mat = new THREE.MeshBasicMaterial({ color: GOLD_C, transparent: true, opacity: 0 });
+    add(new THREE.PlaneGeometry(w, h), mat, x, y, WZ + 0.26);
+    const fr = new THREE.Group(); scene.add(fr);
+    [[-w / 2, 0, 0.07, h], [w / 2, 0, 0.07, h], [0, h / 2, w + 0.07, 0.07]].forEach(([dx, dy, fw, fh]) => add(new THREE.BoxGeometry(fw, fh, 0.08), trim, x + dx, y + dy, WZ + 0.3, fr));
+    return mat;
+  };
+  const door = lit(2.4, 4.2, 0, B + 2.1);
+  const wins = [-6, -3, 3, 6].map(x => lit(1.3, 2.4, x, B + 2.9));
+  const winOrder = [1, 2, 0, 3];   // se encienden de dentro afuera
+
+  // luces: noche suave y el interior que se enciende
+  scene.add(new THREE.AmbientLight(GOLD_C, 0.4));
+  const moon = new THREE.DirectionalLight(GOLD_C, 1.0); moon.position.set(-6, 9, 10); scene.add(moon);
+  const inner = new THREE.PointLight(GOLD_C, 0, 26, 1.3); inner.position.set(0, B + 2.4, WZ + 1.6); scene.add(inner);
+  const stepGlow = new THREE.PointLight(GOLD, 0, 14, 1.6); stepGlow.position.set(0, 1.2, FRONT + 1.5); scene.add(stepGlow);
+
+  // consultas que suben la escalera y entran (pocas y lentas: acompañan, no distraen)
+  const DOOR = new THREE.Vector3(0, B + 1.6, WZ + 0.4);
+  const K = narrow() ? 4 : 6, TRAIL = 30;
+  const comets = [];
+  const headG = new THREE.BufferGeometry(), headP = new Float32Array(K * 3);
+  headG.setAttribute('position', new THREE.BufferAttribute(headP, 3));
+  scene.add(new THREE.Points(headG, new THREE.PointsMaterial({ color: GOLD_C, size: 0.16, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })));
+  const trailG = new THREE.BufferGeometry(), trailP = new Float32Array(K * TRAIL * 3), trailC = new Float32Array(K * TRAIL * 3);
+  trailG.setAttribute('position', new THREE.BufferAttribute(trailP, 3)); trailG.setAttribute('color', new THREE.BufferAttribute(trailC, 3));
+  scene.add(new THREE.Points(trailG, new THREE.PointsMaterial({ size: 0.07, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })));
+  const cGold = new THREE.Color(GOLD_C);
+  for (let k = 0; k < K; k++) {
+    const sx = (k % 2 ? 1 : -1) * (4 + rnd() * 9), sz = 13 + rnd() * 6;
+    const curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(sx, 0.5 + rnd() * 0.6, sz),
+      new THREE.Vector3(sx * 0.45, 0.8 + rnd() * 0.5, FRONT + 3.2),
+      new THREE.Vector3(sx * 0.12, TOP + 0.9, PZ + 0.4),
+      DOOR.clone()
+    ]);
+    comets.push({ curve, ph: k / K + rnd() * 0.08, dur: 6.5 + rnd() * 2.5 });
+  }
+  let pulse = 0;
+
+  // motas doradas
+  const P = narrow() ? 180 : 380, pa = new Float32Array(P * 3), sp = new Float32Array(P);
+  for (let i = 0; i < P; i++) { pa[i * 3] = (Math.random() - 0.5) * 26; pa[i * 3 + 1] = Math.random() * 9; pa[i * 3 + 2] = 14 - Math.random() * 20; sp[i] = 0.06 + Math.random() * 0.18; }
   const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pa, 3));
-  scene.add(new THREE.Points(pg, new THREE.PointsMaterial({ color: GOLD_C, size: 0.05, transparent: true, opacity: 0.75, depthWrite: false, blending: THREE.AdditiveBlending })));
+  scene.add(new THREE.Points(pg, new THREE.PointsMaterial({ color: GOLD_C, size: 0.05, transparent: true, opacity: 0.7, depthWrite: false, blending: THREE.AdditiveBlending })));
+
   let w = 0, h = 0;
-  const rs = () => { w = section.clientWidth; h = section.clientHeight; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+  const rs = () => { w = section.clientWidth; h = section.clientHeight; r.setSize(w, h, false); cam.aspect = w / Math.max(h, 1); cam.updateProjectionMatrix(); };
   new ResizeObserver(rs).observe(section); rs();
+
+  const tmp = new THREE.Vector3();
   let run = false, last = performance.now(), t = 0;
   function frame(now) {
     const dt = Math.max(0, Math.min((now - last) / 1000, 0.05)); last = now; if (!reduced) t += dt;
     const rect = section.getBoundingClientRect();
-    const p = reduced ? 1 : clamp01((innerHeight - rect.top) / (innerHeight * 0.95));   // entra la sección → se abre
-    const open = smooth(0.25, 0.95, p);
-    leaves.forEach(({ hinge, side }) => { hinge.rotation.y = side * open * 1.35; });
-    flood.intensity = open * 60; light.material.color.setHex(GOLD_C).multiplyScalar(0.55 + open * 0.6);
-    const wide = w >= 900;
-    cam.position.set((wide ? -1.8 : 0) + (reduced ? 0 : Math.sin(t * 0.15) * 0.3), 2.4, 9 - open * 5);
-    cam.lookAt(wide ? 1.4 : 0, 2.7, DZ);
-    if (!reduced) { for (let i = 0; i < P; i++) { let y = pa[i * 3 + 1] + sp[i] * dt; if (y > 7) y = 0; pa[i * 3 + 1] = y; } pg.attributes.position.needsUpdate = true; }
+    const p = reduced ? 1 : clamp01((innerHeight - rect.top) / (innerHeight * 0.9));   // entra la sección → se enciende
+    const on = smooth(0.1, 0.9, p);
+
+    // escalones de abajo arriba, luego la puerta y las ventanas
+    edges.forEach((m, i) => { const k = smooth(i / (STEPS + 3), (i + 1.6) / (STEPS + 3), on); m.color.setHex(GOLD).multiplyScalar(0.3 + k * 1.1); });
+    const doorOn = smooth(0.55, 0.85, on);
+    pulse *= Math.pow(0.04, dt);
+    door.opacity = doorOn * (0.75 + pulse * 0.2) * (w > 960 ? 1 : 0.45);   // en una columna queda tras el texto: más tenue
+    winOrder.forEach((wi, j) => { wins[wi].opacity = smooth(0.65 + j * 0.07, 0.8 + j * 0.07, on) * (w > 960 ? 0.6 : 0.3); });
+    inner.intensity = doorOn * (34 + pulse * 18) + (reduced ? 0 : Math.sin(t * 0.8) * 2 * doorOn);
+    stepGlow.intensity = on * 10;
+
+    // consultas: aparecen cuando la puerta ya está abierta
+    for (let k = 0; k < K; k++) {
+      const c = comets[k];
+      const u = reduced ? (0.25 + k * 0.11) % 1 : ((t / c.dur) + c.ph) % 1;
+      const vis = doorOn * Math.min(1, u * 6) * (u > 0.94 ? (1 - u) / 0.06 : 1);
+      c.curve.getPointAt(u, tmp);
+      headP[k * 3] = tmp.x; headP[k * 3 + 1] = tmp.y - (vis < 0.02 ? 100 : 0); headP[k * 3 + 2] = tmp.z;
+      for (let j = 0; j < TRAIL; j++) {
+        const uu = Math.max(0, u - j * 0.0035); c.curve.getPointAt(uu, tmp);
+        const o = (k * TRAIL + j) * 3, f = vis * (1 - j / TRAIL) * 0.8;
+        trailP[o] = tmp.x; trailP[o + 1] = tmp.y; trailP[o + 2] = tmp.z;
+        trailC[o] = cGold.r * f; trailC[o + 1] = cGold.g * f; trailC[o + 2] = cGold.b * f;
+      }
+      if (!reduced && u > 0.985 && !c.hit) { c.hit = true; pulse = 1; }
+      if (u < 0.5) c.hit = false;
+    }
+    headG.attributes.position.needsUpdate = true; trailG.attributes.position.needsUpdate = true; trailG.attributes.color.needsUpdate = true;
+
+    // cámara: se acerca un poco al encenderse. En ancho, la puerta queda entre el texto y el formulario;
+    // en una columna, la fachada entera se ve pequeña arriba, junto al titular, y la escalera asoma sobre el formulario
+    const wide = w > 960, sway = reduced ? 0 : Math.sin(t * 0.15) * 0.25;
+    if (wide) {
+      scene.fog.density = 0.032;
+      cam.position.set(1.4 + sway, 2.2 + on * 0.8, 25 - on * 3);
+      cam.lookAt(1.4, B + 3.1, CZ);
+    } else {
+      scene.fog.density = 0.011;
+      const d = (h * 0.5 / 26) / Math.tan(THREE.MathUtils.degToRad(20));   // unos 26 px por unidad
+      cam.position.set(sway, 2.6, CZ + d + 2 - on * 2);
+      cam.lookAt(0, 7 + 180 / 26 - h * 0.5 / 26, CZ);
+    }
+
+    if (!reduced) { for (let i = 0; i < P; i++) { let y = pa[i * 3 + 1] + sp[i] * dt; if (y > 9) y = 0; pa[i * 3 + 1] = y; } pg.attributes.position.needsUpdate = true; }
     r.render(scene, cam);
     if (run && !reduced) requestAnimationFrame(frame);
   }
@@ -539,5 +483,5 @@ function door() {
   }), { rootMargin: '100px' }).observe(section);
   if (reduced) addEventListener('scroll', () => requestAnimationFrame(frame), { passive: true });
 }
-whenNear(document.getElementById('contacto'), door);
+whenNear(document.getElementById('contacto'), despacho);
 }

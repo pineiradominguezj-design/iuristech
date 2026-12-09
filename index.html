@@ -789,7 +789,7 @@ input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px var(--sup
 /* ===== Capa 3D =====
    VOICE: sobria, institucional; el 3D acompaña, no distrae
    IDEA: la columnata de un juzgado, como el logo
-   PICTURE: pasillo de columnas en WebGL tras el móvil; flujo de consultas en 3D
+   PICTURE: pasillo de columnas tras el móvil; bloques por jornada; el despacho que se enciende en contacto
    COLOUR/TYPE: tokens actuales de la web (verde profundo, oro, marfil; Poppins + Source Serif)
    LAYOUT: el de la web publicada, sin cambios de estructura */
 .hero3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block;opacity:0;transition:opacity 1.6s var(--ease)}
@@ -800,21 +800,6 @@ input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px var(--sup
              linear-gradient(0deg,rgba(var(--vp-rgb),.9) 0%,rgba(var(--vp-rgb),0) 22%)}
 .hero .wrap{z-index:2}
 @media (max-width:900px){.hero::after{background:linear-gradient(180deg,rgba(var(--vp-rgb),.82) 0%,rgba(var(--vp-rgb),.5) 50%,rgba(var(--vp-rgb),.25) 100%)}}
-
-.flow{position:relative;margin:clamp(40px,5vw,64px) 0 0;height:clamp(280px,30vw,380px);border-radius:24px;overflow:hidden;
-  background:radial-gradient(120% 90% at 50% 55%,rgba(var(--vp-rgb),.0),rgba(var(--vp-rgb),.55));border:1px solid rgba(var(--oro-c-rgb),.12)}
-.flow canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.flow__lab{position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;
-  font:500 .8rem/1.2 var(--sans);color:var(--marfil);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .6s ease;
-  background:rgba(var(--vp-rgb),.72);border:1px solid rgba(var(--oro-c-rgb),.22);backdrop-filter:blur(4px)}
-.flow__lab i{width:7px;height:7px;border-radius:50%;background:var(--marfil);flex:none}
-.flow__lab--gold{color:var(--oro-c);border-color:rgba(var(--oro-rgb),.5)}
-.flow__lab--gold i{background:var(--oro)}
-.flow.on .flow__lab{opacity:1}
-.flow__cap{position:absolute;left:18px;bottom:14px;font-size:.74rem;color:rgba(var(--marfil-rgb),.6);display:flex;gap:8px;align-items:center}
-.flow__cap::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--oro)}
-.flow__lab .s{display:none}
-@media (max-width:600px){.flow__lab{font-size:.7rem;padding:5px 10px}.flow__cap{left:14px;right:14px;top:auto;bottom:12px;font-size:.68rem}}
 
 .cards{perspective:1100px}
 .card.t3d{transform-style:preserve-3d}
@@ -835,17 +820,15 @@ input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px var(--sup
 .ov3d{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
 .slot{position:relative;display:block}
 .slot--days{height:clamp(130px,13vw,170px);margin:-6px -6px 16px}
-.slot--logo{height:clamp(220px,24vw,320px);margin-top:28px}
-@media (max-width:900px){.slot--logo{height:190px}}
 #contacto{position:relative;overflow:hidden}
 #contacto .contact{position:relative;z-index:2}
-.door3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block;opacity:0;transition:opacity 1.4s var(--ease)}
-.door3d.on{opacity:1}
+.contact3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block;opacity:0;transition:opacity 1.4s var(--ease)}
+.contact3d.on{opacity:1}
 #contacto::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:linear-gradient(90deg,rgba(var(--vp-rgb),.9) 0%,rgba(var(--vp-rgb),.55) 34%,rgba(var(--vp-rgb),.1) 62%,rgba(var(--vp-rgb),.35) 100%)}
-@media (max-width:900px){#contacto::after{background:rgba(var(--vp-rgb),.62)}}
+  background:linear-gradient(90deg,rgba(var(--vp-rgb),.88) 0%,rgba(var(--vp-rgb),.5) 30%,rgba(var(--vp-rgb),.12) 48%,rgba(var(--vp-rgb),.3) 100%)}
+@media (max-width:900px){#contacto::after{background:rgba(var(--vp-rgb),.6)}}
 /* Sin WebGL o si no se puede descargar la capa 3D, los huecos no ocupan sitio */
-html.no-3d .slot,html.no-3d .flow{display:none}
+html.no-3d .slot{display:none}
 @media (prefers-reduced-motion:reduce){.js .proc__step.f3d{opacity:1;transform:none}}
 
 /* =========================================================
@@ -1110,15 +1093,6 @@ html.no-3d .slot,html.no-3d .flow{display:none}
       <p class="lead reveal" style="--d:.2s">Lo que tiene respuesta en el despacho, se responde. Lo jurídico, siempre al abogado.</p>
     </div>
 
-    <figure class="flow reveal" id="flow" aria-label="Animación: las consultas pasan por el sistema; las rutinarias salen respondidas y las jurídicas van a la abogada.">
-      <canvas id="flow3d" aria-hidden="true"></canvas>
-      <div class="flow__lab" data-a="-5.5,0.8,0"><i></i>Consultas de clientes</div>
-      <div class="flow__lab flow__lab--gold" data-a="-1,-1.6,0"><i></i>El sistema</div>
-      <div class="flow__lab" data-a="5.6,-1.1,0"><i></i>Respondidas</div>
-      <div class="flow__lab flow__lab--gold" data-a="4.6,3.4,0"><i></i>A la abogada</div>
-      <figcaption class="flow__cap">Representación ilustrativa · no refleja proporciones reales</figcaption>
-    </figure>
-
     <div class="cards">
       <article class="card reveal" style="--d:0s">
         <div class="card__icon" aria-hidden="true">
@@ -1192,13 +1166,12 @@ html.no-3d .slot,html.no-3d .flow{display:none}
   <div class="wrap faq">
     <div class="faq__title reveal">
       <h2 class="t split" id="faq-title"><span class="t-a">Preguntas</span> <em class="t-b">frecuentes</em></h2>
-      <div class="slot slot--logo" aria-hidden="true"></div>
     </div>
 
     <div class="acc reveal" id="acc" style="--d:.1s">
       <div class="acc__item">
         <h3 class="acc__h"><button class="acc__btn" type="button" id="q1" aria-expanded="true" aria-controls="a1">¿Voy a perder el trato personal con mis clientes?<span class="acc__ic" aria-hidden="true"></span></button></h3>
-        <div class="acc__panel is-open" id="a1" role="region" aria-labelledby="q1"><div class="acc__inner"><p>No. Lo que desaparece es lo repetitivo: buscar un dato y pasarlo. Las conversaciones que importan siguen siendo contigo, y con más tiempo para ellas. Tú decides qué se resuelve solo y qué quieres seguir atendiendo en persona.</p></div></div>
+        <div class="acc__panel is-open" id="a1" role="region" aria-labelledby="q1"><div class="acc__inner"><p>No. Lo que se responde solo es lo repetitivo: en qué punto está el asunto, cuál es la próxima fecha, qué documento falta. Lo que requiere criterio jurídico sigue llegándote a ti, y la relación con tu cliente también. Tú decides qué se responde solo y qué prefieres seguir atendiendo en persona.</p></div></div>
       </div>
       <div class="acc__item">
         <h3 class="acc__h"><button class="acc__btn" type="button" id="q2" aria-expanded="false" aria-controls="a2">¿Sustituye al abogado?<span class="acc__ic" aria-hidden="true"></span></button></h3>
@@ -1225,10 +1198,6 @@ html.no-3d .slot,html.no-3d .flow{display:none}
         <div class="acc__panel" id="a7" role="region" aria-labelledby="q7"><div class="acc__inner"><p>Lo diseñamos para que usen canales que ya usan hoy. Y empezamos con un grupo pequeño para ajustarlo antes de abrirlo a todos.</p></div></div>
       </div>
       <div class="acc__item">
-        <h3 class="acc__h"><button class="acc__btn" type="button" id="q8" aria-expanded="false" aria-controls="a8">¿Podré escribir a un cliente que lleva días sin contestar?<span class="acc__ic" aria-hidden="true"></span></button></h3>
-        <div class="acc__panel" id="a8" role="region" aria-labelledby="q8"><div class="acc__inner"><p>Sí. WhatsApp solo permite mensajes libres durante las 24 horas siguientes al último mensaje del cliente; pasado ese plazo, la conversación se retoma con un mensaje de plantilla aprobado. Te dejamos preparadas las plantillas que necesites (novedades, documentación pendiente, pagos, citas) para que puedas escribir siempre que haga falta.</p></div></div>
-      </div>
-      <div class="acc__item">
         <h3 class="acc__h"><button class="acc__btn" type="button" id="q9" aria-expanded="false" aria-controls="a9">¿Cuánto cuesta?<span class="acc__ic" aria-hidden="true"></span></button></h3>
         <div class="acc__panel" id="a9" role="region" aria-labelledby="q9"><div class="acc__inner"><p>Depende de cómo funcione tu despacho. Te damos un precio cerrado en la propuesta, después del diagnóstico.</p></div></div>
       </div>
@@ -1238,7 +1207,7 @@ html.no-3d .slot,html.no-3d .flow{display:none}
 
 <!-- ======================= 7 · CONTACTO ======================= -->
 <section class="section bg-vp dark columns-motif" id="contacto" aria-labelledby="contacto-title">
-  <canvas class="door3d" id="door3d" aria-hidden="true"></canvas>
+  <canvas class="contact3d" id="contact3d" aria-hidden="true"></canvas>
   <div class="wrap contact">
     <div class="reveal">
       <p class="eyebrow">Demo gratuita · sin compromiso</p>
