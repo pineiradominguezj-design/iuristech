@@ -5,8 +5,27 @@ import * as THREE from 'three';
 import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-/* Si el módulo ha cargado, se muestran los huecos de las escenas (sin él, la web queda como antes) */
-document.documentElement.classList.add('has-3d');
+/* ¿Hay WebGL? Sin él se quitan los lienzos y los huecos, y la web queda como antes */
+const WEBGL = (() => {
+  try { const c = document.createElement('canvas'); const gl = c.getContext('webgl2') || c.getContext('webgl'); gl?.getExtension('WEBGL_lose_context')?.loseContext(); return !!gl; }
+  catch (e) { return false; }
+})();
+if (!WEBGL) {
+  document.documentElement.classList.add('no-3d');
+  document.querySelectorAll('#hero3d, #door3d, .slot, #flow').forEach(el => el.remove());
+}
+
+/* ---------- Arranque diferido ----------
+   Ninguna escena se construye mientras se pinta la portada: el hero espera a que la página
+   haya cargado y el resto a que su sección esté a punto de entrar en pantalla. */
+const idle = fn => ('requestIdleCallback' in window ? requestIdleCallback(() => fn(), { timeout: 1200 }) : setTimeout(fn, 200));
+const afterLoad = fn => (document.readyState === 'complete' ? idle(fn) : addEventListener('load', () => idle(fn), { once: true }));
+const once = fn => { let done = false; return () => { if (!done) { done = true; fn(); } }; };
+function whenNear(el, fn) {
+  if (!el) return;
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); idle(fn); } }, { rootMargin: '600px 0px' });
+  io.observe(el);
+}
 
 /* ---------- Colores ----------
    Los de marca salen de las variables CSS (--oro, --oro-c, --vp, --vi, --marfil, --blanco),
@@ -61,7 +80,7 @@ function visibility(el, cb) {
 }
 
 /* ================= HERO · columnata ================= */
-(function hero() {
+function hero() {
   const canvas = document.getElementById('hero3d');
   const section = document.getElementById('inicio');
   if (!canvas || !section) return;
@@ -150,10 +169,11 @@ function visibility(el, cb) {
   if (reduced) { frame(performance.now()); canvas.classList.add('on'); return; }
   visibility(section, v => { if (v && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); } else if (!v) running = false; });
   requestAnimationFrame(() => canvas.classList.add('on'));
-})();
+}
+afterLoad(hero);
 
 /* ================= QUÉ CAMBIA · versión simple ================= */
-(function flow() {
+function flow() {
   const fig = document.getElementById('flow');
   const canvas = document.getElementById('flow3d');
   if (!fig || !canvas) return;
@@ -253,7 +273,8 @@ function visibility(el, cb) {
     if (v) fig.classList.add('on');
     if (v && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); } else if (!v) running = false;
   });
-})();
+}
+whenNear(document.getElementById('flow'), flow);
 
 /* ================= Tarjetas con inclinación 3D ================= */
 if (fine && !reduced) {
@@ -293,6 +314,7 @@ const prog = r => clamp01((innerHeight - r.top) / (innerHeight + r.height));
 // generador pseudoaleatorio estable (la escena es la misma en cada visita)
 let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 
+function shared() {
 /* ---------- lienzo compartido: una sola GPU para cuatro escenas ---------- */
 const ov = document.createElement('canvas');
 ov.className = 'ov3d'; ov.setAttribute('aria-hidden', 'true');
@@ -305,7 +327,7 @@ if (R) {
 R.setPixelRatio(Math.min(devicePixelRatio, narrow() ? 1.5 : 1.75));
 R.outputColorSpace = THREE.SRGBColorSpace;
 
-R.setClearColor(0x000000, 0);   // fondo transparente R.autoClear = false;
+R.setClearColor(0x000000, 0); R.autoClear = false;   // fondo transparente; cada escena se dibuja en su hueco
 const env = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), 0.04).texture;
 
 const gold = new THREE.MeshStandardMaterial({ color: C.GOLD_METAL, metalness: 0.8, roughness: 0.3, envMapIntensity: 1.5 });
@@ -443,9 +465,12 @@ const io = new IntersectionObserver(es => {
 scenes.forEach(s => io.observe(s.el));
 if (reduced) { addEventListener('scroll', () => requestAnimationFrame(draw), { passive: true }); }
 }
+}
+const sharedOnce = once(shared);
+document.querySelectorAll('.slot').forEach(el => whenNear(el, sharedOnce));
 
 /* ===== 5 · CONTACTO — al final del pasillo, la puerta se abre ===== */
-(function door() {
+function door() {
   const canvas = document.getElementById('door3d'), section = document.getElementById('contacto');
   if (!canvas || !section) return;
   let r;
@@ -513,5 +538,6 @@ if (reduced) { addEventListener('scroll', () => requestAnimationFrame(draw), { p
     else if (!e.isIntersecting) run = false;
   }), { rootMargin: '100px' }).observe(section);
   if (reduced) addEventListener('scroll', () => requestAnimationFrame(frame), { passive: true });
-})();
+}
+whenNear(document.getElementById('contacto'), door);
 }
