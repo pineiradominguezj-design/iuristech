@@ -52,7 +52,7 @@
   --borde-2:rgba(var(--vi-rgb),.11); /* bordes suaves dentro de tarjetas */
   --borde-h:rgba(var(--vi-rgb),.32); /* borde al pasar el ratón */
 
-  /* Papeles (cambian en modo oscuro) */
+  /* Papeles: fondo, superficie, texto y acento de las secciones claras */
   --fondo:var(--marfil);
   --superficie:var(--blanco);
   --texto:var(--marron);
@@ -831,34 +831,6 @@ input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px var(--sup
 html.no-3d .slot{display:none}
 @media (prefers-reduced-motion:reduce){.js .proc__step.f3d{opacity:1;transform:none}}
 
-/* =========================================================
-   Modo oscuro (sigue la preferencia del sistema)
-   ========================================================= */
-@media (prefers-color-scheme:dark){
-  :root{
-    color-scheme:dark;
-    --fondo:#0E1C17;
-    --superficie:#14261F;
-    --texto:#ECE6D8;
-    --texto-2:#B9B2A3;
-    --acento:#9CCBB6;
-    --sobre-acento:#0E1C17;
-    --acento-rgb:156,203,182;
-    --texto-2-rgb:185,178,163;
-    --sombra-rgb:0,0,0;
-    --borde:rgba(236,230,216,.18);
-    --borde-2:rgba(236,230,216,.12);
-    --borde-h:rgba(236,230,216,.34);
-  }
-  /* menos sombra y más borde */
-  .inbox{box-shadow:none}
-  .result{box-shadow:none;border:1px solid rgba(var(--oro-c-rgb),.2)}
-  .formcard{box-shadow:0 0 0 1px rgba(var(--oro-c-rgb),.24)}
-  .btn{box-shadow:none}
-  input[type=range]::-webkit-slider-thumb{box-shadow:none}
-  input[type=range]::-moz-range-thumb{box-shadow:none}
-  .f select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239CCBB6' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
-}
 
 /* Movimiento reducido: todo visible y quieto */
 @media (prefers-reduced-motion:reduce){
