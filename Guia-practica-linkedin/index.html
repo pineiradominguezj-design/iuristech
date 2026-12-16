@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía atención a clientes</title>
+<meta name="claude:search" content="Guía práctica para despachos de abogados pequeños sobre cómo atender las consultas repetidas de los clientes sin interrumpir la jornada. Incluye una calculadora del tiempo que consumen, un registro semanal para contarlas, la separación entre información y criterio jurídico y una tabla de las soluciones habituales y dónde fallan, y un mapa interactivo para clasificar las preguntas frecuentes según qué dato las responde y dónde está. Página larga en marfil y dorado, al estilo de una agenda o parte de horas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-professional: calm, useful, a colleague's guide, not a brochure
+   IDEA the lawyer's agenda / parte de horas: the time the timesheet never records
+   PICTURE an agenda for one Tuesday, two columns: the day cut by 15 consultas, and the same day with only 1
+   COLOUR Iuristech brand: ivory and sand paper, green for text and focused work, gold for consultas; light only
+   TYPE Poppins for titles and figures + Source Serif 4 for reading
+   LAYOUT hero split: title left, agenda card right; phone: agenda under the title */
+:root{color-scheme:light;--bg:#F5F2EA;--paper:#FCFBF8;--sand:#EDE5D3;--ink:#2B1B14;--soft:#5A5148;--green:#0B3B2E;--gold:#C9A35F;--gold-d:#A8854A;--line:rgba(43,27,20,.13)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,.sans{font-family:Poppins,"Helvetica Neue",Arial,sans-serif}
+h2{font-weight:600;font-size:clamp(28px,3.6vw,42px);line-height:1.08;letter-spacing:-.02em;color:var(--green);margin:0 0 18px;text-wrap:balance;max-width:24ch}
+h3{font-weight:600;font-size:19px;line-height:1.25;margin:0 0 6px}
+p{margin:0 0 14px;max-width:66ch}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.small{font:14px/1.5 Poppins,Arial,sans-serif;color:var(--soft)}
+button{font:600 15px Poppins,Arial,sans-serif;cursor:pointer;min-height:44px;border-radius:8px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--bg);padding-top:clamp(28px,4vw,48px)}
+.brand{display:flex;align-items:center;gap:10px;font:600 15px Poppins,Arial,sans-serif;color:var(--soft);margin-bottom:clamp(28px,5vw,64px)}
+.brand img{height:30px;width:auto}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(32px,5vw,76px);align-items:center}
+.kicker{display:inline-block;font:600 13px Poppins,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#A8854A;margin-bottom:16px}
+.hero h1{font-weight:700;font-size:clamp(36px,4.6vw,60px);line-height:1.03;letter-spacing:-.028em;color:var(--green);margin:0 0 20px;max-width:15ch;text-wrap:balance}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,rgba(201,163,95,.45) 62%)}
+.hero .lead{font-size:clamp(17px,1.5vw,19.5px);color:var(--soft);max-width:48ch;margin-bottom:28px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:9px;font:600 15px Poppins,Arial,sans-serif;text-decoration:none}
+.btn.pri{background:var(--green);color:#FCFBF8}
+.btn.pri:hover{background:#0E4A3A}
+.btn.sec{color:var(--green);border:1px solid var(--line)}
+.btn.sec:hover{background:var(--paper)}
+
+/* the agenda */
+.agenda{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 1px 0 rgba(43,27,20,.04),0 24px 48px -28px rgba(43,27,20,.28);padding:clamp(16px,2vw,22px)}
+.ag-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.ag-day{font:600 15px Poppins,Arial,sans-serif;color:var(--ink)}
+.ag-day span{color:var(--soft);font-weight:500}
+.ag-clock{font:700 14px Poppins,Arial,sans-serif;font-variant-numeric:tabular-nums;color:#2B1B14;background:var(--gold);border-radius:20px;padding:3px 11px;min-width:58px;text-align:center}
+.ag-grid{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,1fr);column-gap:10px}
+.ag-h{padding:0 2px 10px;font:600 13.5px/1.25 Poppins,Arial,sans-serif;color:var(--green)}
+.ag-h small{display:block;margin-top:3px;font-weight:500;font-size:12.5px;color:var(--soft);font-variant-numeric:tabular-nums}
+.ag-hours{position:relative}
+.ag-hours span{position:absolute;right:0;transform:translateY(-50%);font:500 11.5px Poppins,Arial,sans-serif;color:var(--soft);font-variant-numeric:tabular-nums}
+.ag-hours span:first-child{transform:none}.ag-hours span:last-child{transform:translateY(-100%)}
+.track{position:relative;height:clamp(360px,40vw,440px);border-radius:10px;background:#F6F3EC linear-gradient(rgba(43,27,20,.07) 1px,transparent 1px) 0 0/100% 20%}
+.layer{position:absolute;inset:0;clip-path:inset(0 0 calc(100% - var(--p,0%)) 0)}
+.ev{position:absolute;left:5px;right:5px;border-radius:4px;overflow:hidden}
+.ev.work{background:#DCE8E0;border-left:3px solid #2E7A5E}
+.ev.ans{background:var(--gold);left:2px;right:2px}
+.ev.ref{background:repeating-linear-gradient(135deg,rgba(201,163,95,.8) 0 3px,rgba(201,163,95,.28) 3px 6px);left:2px;right:2px}
+.ev.lunch{background:repeating-linear-gradient(135deg,rgba(43,27,20,.06) 0 6px,transparent 6px 12px);border:1px dashed rgba(43,27,20,.16);display:grid;place-items:center;font:500 12px Poppins,Arial,sans-serif;color:var(--soft)}
+.ev.work b{display:block;padding:6px 8px 0;font:600 12.5px/1.25 Poppins,Arial,sans-serif;color:var(--green)}
+.ev.work b span{display:block;font-weight:500;color:#4F6B5F}
+.now{position:absolute;left:-3px;right:-3px;height:2px;background:#A8854A;top:var(--p,0%);border-radius:2px;transition:opacity .4s}
+.now::before{content:"";position:absolute;left:-2px;top:-3px;width:8px;height:8px;border-radius:50%;background:#A8854A}
+.done .now{opacity:0}
+.chip{position:absolute;right:-6px;width:24px;height:18px;margin-top:-9px;border-radius:9px;background:#FCFBF8;border:1px solid var(--gold);display:grid;place-items:center;box-shadow:0 2px 6px rgba(43,27,20,.12);transform:scale(0);opacity:0;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.chip svg{width:12px;height:12px}
+.chip.on{transform:scale(1);opacity:1}
+.chip.away{animation:away 1s ease-in forwards}
+@keyframes away{0%{transform:scale(1);opacity:1}35%{transform:scale(1.1)}100%{transform:translate(34px,var(--dy,40px)) scale(.6);opacity:0}}
+.chip.crit{width:auto;padding:0 8px 0 6px;gap:4px;grid-auto-flow:column;font:600 11px Poppins,Arial,sans-serif;color:var(--green);right:6px}
+.tray{grid-column:3;margin-top:10px;display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px dashed var(--gold);border-radius:10px;font:500 12.5px/1.3 Poppins,Arial,sans-serif;color:var(--soft)}
+.tray b{font:700 22px/1 Poppins,Arial,sans-serif;color:#A8854A;font-variant-numeric:tabular-nums;min-width:1.3ch}
+.tray b.pop{animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.3)}}
+.ag-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font:500 12.5px Poppins,Arial,sans-serif;color:var(--soft)}
+.ag-foot i{display:inline-block;width:14px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:6px}
+.replay{margin-left:auto;min-height:34px;padding:0 12px;font-size:13px;background:transparent;color:var(--green);border:1px solid var(--line)}
+.replay:hover{background:var(--bg)}
+@media(max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr)}.hero h1{max-width:18ch}}
+@media(max-width:460px){.ag-grid{grid-template-columns:28px minmax(0,1fr) minmax(0,1fr);column-gap:7px}.tray{grid-column:2/4}.ev.work b{font-size:11.5px;padding:5px 6px 0}}
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-block:1px solid var(--line)}
+.nav .scroll{display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px);max-width:1180px;margin:0 auto;scrollbar-width:none}
+.nav a{flex:none;font:500 14px Poppins,Arial,sans-serif;color:var(--green);text-decoration:none;padding:10px 12px;border-radius:7px}
+.nav a:hover{background:var(--line)}
+@media(max-width:900px){.nav{position:static}}
+</style>
+<header class="hero band">
+  <div class="wrap">
+    <div class="brand"><img src="data:image/png;base64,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" alt="Iuristech">Iuristech · Guía práctica para despachos</div>
+    <div class="hero-grid">
+      <div>
+        <span class="kicker">Atención a clientes</span>
+        <h1>Cómo atender a tus clientes <em>sin que te corten el día</em></h1>
+        <p class="lead">Las consultas repetidas de los clientes no aparecen en el parte de horas, pero se comen la jornada. Aquí tienes cómo medirlas y por qué las soluciones de siempre no terminan de funcionar.</p>
+        <div class="acts"><a class="btn pri" href="#numero">Calcula tu número</a><a class="btn sec" href="#registro">Cuéntalas una semana</a></div>
+      </div>
+
+      <figure class="agenda" id="agenda" aria-label="Agenda de un martes de 9:00 a 19:00 en dos columnas. A la izquierda, un día cualquiera: 15 consultas de clientes cortan el trabajo en trozos pequeños y el tramo más largo sin interrupciones es de unos 35 minutos. A la derecha, el mismo día cuando las consultas que solo piden un dato se resuelven sin pasar por el abogado: 14 se resuelven solas, solo 1 necesita su criterio, y el trabajo queda en bloques de varias horas.">
+        <div class="ag-top" aria-hidden="true"><span class="ag-day">Martes <span>· tu agenda</span></span><span class="ag-clock" id="agClock">9:00</span></div>
+        <div class="ag-grid" aria-hidden="true">
+          <div></div>
+          <div class="ag-h">Un día cualquiera<small id="stA">&nbsp;</small></div>
+          <div class="ag-h">Si lo informativo no pasa por ti<small id="stB">&nbsp;</small></div>
+          <div class="ag-hours"><span style="top:0">9:00</span><span style="top:20%">11:00</span><span style="top:40%">13:00</span><span style="top:60%">15:00</span><span style="top:80%">17:00</span><span style="top:100%">19:00</span></div>
+          <div class="track" id="trA"></div>
+          <div class="track" id="trB"></div>
+          <div class="tray"><b id="tray">0</b><span>consultas de información resueltas sin pasar por ti</span></div>
+        </div>
+        <figcaption class="ag-foot">
+          <span><i style="background:#DCE8E0;border-left:3px solid #2E7A5E"></i>Trabajo concentrado</span>
+          <span><i style="background:var(--gold)"></i>Contestar</span>
+          <span><i style="background:repeating-linear-gradient(135deg,rgba(201,163,95,.8) 0 3px,rgba(201,163,95,.28) 3px 6px)"></i>Volver a concentrarte</span>
+          <button class="replay" id="replay" type="button">Repetir</button>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Secciones"><div class="scroll">
+  <a href="#coste">Por qué cuesta tanto</a><a href="#numero">Tu número</a><a href="#registro">Cuéntalas una semana</a><a href="#criterio">Información o criterio</a><a href="#probado">Lo que ya has probado</a><a href="#mapa">Mapa de tus consultas</a><a href="#siguiente">Siguiente paso</a>
+</div></nav>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-tel" viewBox="0 0 16 16"><path d="M4.2 1.5l2 3-1.3 1.6a8 8 0 0 0 5 5l1.6-1.3 3 2-1 2.6c-.2.4-.6.6-1 .6C6.5 15 1 9.5 1 3.5c0-.4.2-.8.6-1z" fill="#C9A35F"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 16 16"><path d="M8 1.2a6.6 6.6 0 0 0-5.7 9.9L1.3 14.8l3.8-1A6.6 6.6 0 1 0 8 1.2z" fill="none" stroke="#C9A35F" stroke-width="1.8"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 16 16"><rect x="1.2" y="3" width="13.6" height="10" rx="1.6" fill="none" stroke="#C9A35F" stroke-width="1.7"/><path d="M1.8 4l6.2 5 6.2-5" fill="none" stroke="#C9A35F" stroke-width="1.7"/></symbol>
+</svg>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.chain{list-style:none;margin:0;padding:0;counter-reset:p}
+.chain li{counter-increment:p;position:relative;padding:12px 0 12px 46px;border-bottom:1px solid var(--line)}
+.chain li::before{content:counter(p);position:absolute;left:0;top:11px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 14px Poppins,Arial,sans-serif;background:var(--paper);border:1px solid var(--line);color:var(--green)}
+.chain li.hot::before{background:var(--gold);border-color:var(--gold);color:#2B1B14}
+.chain li.hot{font-weight:600}
+.verdict{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,2.6vw,30px);margin-top:22px}
+.verdict .big{font:600 clamp(21px,2.2vw,26px)/1.25 Poppins,Arial,sans-serif;color:var(--green);margin-bottom:10px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="coste">
+  <div class="wrap two">
+    <div>
+      <h2>Contestar lleva dos minutos. Volver a lo que hacías, bastante más.</h2>
+      <p>Una consulta de seguimiento parece poca cosa: «¿hay novedades?», «¿os llegaron los papeles?», «¿cuándo es la vista?», «¿qué documento me falta?». Pero entre la pregunta y tu respuesta hay una cadena de pasos que nadie anota.</p>
+      <div class="verdict">
+        <div class="big">Lo caro no es el paso 6. Es el 1 y el 7.</div>
+        <p>Retomar un escrito a medio redactar no es gratis, y ninguno de esos minutos aparece en el parte de horas.</p>
+        <p style="margin:0"><b>Por eso el problema casi nunca se corrige: porque no se mide.</b></p>
+      </div>
+    </div>
+    <ol class="chain">
+      <li class="hot">Dejas lo que estabas haciendo.</li>
+      <li>Identificas qué cliente es.</li>
+      <li>Localizas el expediente correcto.</li>
+      <li>Recuperas el contexto: qué pasó, qué se pidió, qué se contestó.</li>
+      <li>Compruebas en qué punto está de verdad.</li>
+      <li>Redactas una respuesta corta y tranquilizadora.</li>
+      <li class="hot">Vuelves a lo que estabas haciendo y buscas por dónde ibas.</li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.alt{background:var(--paper);border-block:1px solid var(--line)}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:26px}
+.inputs{padding:clamp(20px,3vw,36px);background:var(--bg)}
+.field{margin-bottom:28px}.field:last-child{margin-bottom:0}
+.field label{display:flex;justify-content:space-between;gap:14px;font:500 15px/1.35 Poppins,Arial,sans-serif;margin-bottom:12px}
+.field label b{color:var(--green);font-size:18px;white-space:nowrap}
+input[type=range]{width:100%;height:30px;accent-color:#0B3B2E;cursor:pointer}
+.out{background:var(--sand);color:var(--ink);padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:18px}
+.out .lbl{font:500 14px Poppins,Arial,sans-serif;color:var(--soft)}
+.out .main{font:700 clamp(54px,7vw,84px)/.95 Poppins,Arial,sans-serif;letter-spacing:-.04em;color:var(--green)}
+.out .main small{font-size:.3em;font-weight:600;letter-spacing:0;margin-left:8px;color:var(--soft)}
+.days{display:flex;flex-wrap:wrap;gap:5px}
+.days i{width:18px;height:18px;border-radius:3px;background:var(--gold)}
+.days i.part{background:linear-gradient(90deg,var(--gold) var(--p),rgba(43,27,20,.12) var(--p))}
+.rows{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:10px}
+.rows div{display:flex;justify-content:space-between;gap:12px;font:500 15px Poppins,Arial,sans-serif;color:var(--soft)}
+.rows div b{color:var(--ink);font-size:19px;white-space:nowrap}
+@media(max-width:820px){.calc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="numero">
+  <div class="wrap">
+    <h2>Pon tus cifras, no las nuestras.</h2>
+    <p>Tres datos. El cálculo se hace en tu navegador: no se envía nada a ningún sitio.</p>
+    <div class="calc">
+      <div class="inputs">
+        <div class="field"><label for="s1">Consultas de clientes que te llegan a la semana <b id="v1">15</b></label><input type="range" id="s1" min="1" max="80" value="15"></div>
+        <div class="field"><label for="s2">Minutos que te lleva cada una, contando el volver <b id="v2">6 min</b></label><input type="range" id="s2" min="1" max="30" value="6"></div>
+        <div class="field"><label for="s3">Lo que vale una hora de tu tiempo <b id="v3">150 €</b></label><input type="range" id="s3" min="50" max="400" step="10" value="150"></div>
+      </div>
+      <div class="out" aria-live="polite">
+        <div><div class="lbl">Al mes</div><div class="main"><span id="oM">6</span><small>horas</small></div></div>
+        <div><div class="lbl">Al año, en jornadas de 8 horas (cada cuadro es una jornada)</div><div class="days" id="oD" style="margin-top:10px"></div></div>
+        <div class="rows">
+          <div>Horas al año <b id="oA">72 h</b></div>
+          <div>Jornadas completas <b id="oJ">9</b></div>
+          <div>Valor de ese tiempo al año <b id="oE">10.800 €</b></div>
+        </div>      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.reg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:24px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.4vw,28px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.chips button{background:transparent;border:1px solid var(--line);color:var(--ink);padding:0 14px;font-weight:500}
+.chips button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.qother{width:100%;min-height:44px;font:16px "Source Serif 4",Georgia,serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0 12px;margin:-8px 0 18px}
+.chips button{text-align:left;line-height:1.3;padding-block:8px!important}
+.adds{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.adds button{min-height:64px;border:0;text-align:left;padding:10px 14px;line-height:1.25}
+.adds .info{background:var(--gold);color:#2B1B14}
+.adds .crit{background:var(--green);color:var(--bg)}
+.adds small{display:block;font-weight:500;font-size:13px;opacity:.8}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.confirm{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;padding:12px 14px;border:1px solid var(--gold);border-radius:10px;font:500 15px Poppins,Arial,sans-serif;color:var(--ink)}
+.confirm span{flex:1 1 220px}
+.confirm .yes{background:var(--gold);color:#1d1d1b;border:0;padding:0 14px}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--green);padding:0 14px}
+.tot{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.tot b{font:700 52px/1 Poppins,Arial,sans-serif;color:var(--green);letter-spacing:-.03em}
+.bar{display:grid;grid-template-columns:96px minmax(0,1fr) 34px;gap:10px;align-items:center;font:500 14px Poppins,Arial,sans-serif;margin:8px 0}
+.bar .t{height:12px;border-radius:6px;background:var(--line);overflow:hidden;display:flex}
+.bar .t i{display:block;height:100%}
+.bar .n{text-align:right}
+.split{height:18px;border-radius:9px;overflow:hidden;display:flex;background:var(--line);margin:6px 0 8px}
+@media(max-width:820px){.reg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="registro">
+  <div class="wrap">
+    <h2>¿No sabes cuántas te entran? Cuéntalas una semana.</h2>
+    <p>Cada vez que te llegue una consulta, márcala aquí: por dónde llega y si necesitaba tu criterio o solo un dato. Se guarda en este navegador, así que puedes dejar la página abierta en el móvil toda la semana.</p>
+    <div class="reg">
+      <div class="panel">
+        <div class="sans" style="font-weight:600">1. ¿Por dónde ha llegado?</div>
+        <div class="chips" id="ch"></div>
+        <div class="sans" style="font-weight:600">2. ¿Qué pregunta era? <span class="small">(opcional)</span></div>
+        <div class="chips" id="qch"></div>
+        <input id="qOther" class="qother" type="text" placeholder="Escribe la pregunta" hidden aria-label="Otra pregunta">
+        <div class="sans" style="font-weight:600;margin-bottom:8px">3. ¿Qué pedía?</div>
+        <div class="adds">
+          <button class="info" id="addI">+ Un dato<small>Estado, papeles, fechas</small></button>
+          <button class="crit" id="addC">+ Mi criterio<small>Opinión, decisión, riesgo</small></button>
+        </div>
+        <div class="tools"><button class="ghost" id="undo">Deshacer la última</button><button class="ghost" id="use">Llevar el total a la calculadora</button><button class="ghost" id="clr">Empezar de cero</button></div>
+      </div>
+      <div class="panel" aria-live="polite">
+        <div class="tot"><b id="rT">0</b><span class="sans">consultas registradas <span class="small" id="rS"></span></span></div>
+        <div class="split" id="rSplit"></div>
+        <p class="small" id="rP" style="margin-bottom:14px"></p>
+        <div id="rC"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:26px}
+.col{padding:clamp(20px,2.8vw,34px)}
+.col+.col{border-left:1px solid var(--line);background:var(--bg)}
+.col h3{color:var(--green)}
+.col .who{font:500 14px Poppins,Arial,sans-serif;color:var(--soft);margin-bottom:16px}
+.col ul{list-style:none;margin:0;padding:0}
+.col li{padding:10px 0;border-top:1px solid var(--line)}
+.q{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:8px 14px;margin:0 6px 8px 0}
+.col+.col .q{background:var(--paper)}
+.rule{margin-top:22px;background:var(--sand);color:var(--ink);border-left:4px solid var(--gold);border-radius:6px 14px 14px 6px;padding:clamp(20px,2.6vw,30px)}
+.rule p{font:500 clamp(17px,1.6vw,20px)/1.45 Poppins,Arial,sans-serif;margin:0}
+.rule p+p{margin-top:10px;font-weight:400;font-size:16px;color:var(--soft)}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}.col+.col{border-left:0;border-top:1px solid var(--line)}}
+</style>
+<section class="band alt" id="criterio">
+  <div class="wrap">
+    <h2>La mayoría de las consultas piden un dato, no tu opinión.</h2>
+    <p>Dentro de lo que hoy llamamos «atender al cliente» hay dos trabajos distintos. Separarlos es lo que permite que el primero no dependa siempre de ti.</p>
+    <div class="cols">
+      <div class="col">
+        <h3>Información</h3>
+        <div class="who">La puede dar cualquiera que tenga el expediente delante</div>
+        <div>
+          <span class="q">¿Hay alguna novedad?</span><span class="q">¿Os llegaron los papeles que mandé?</span><span class="q">¿Cuándo es la vista?</span><span class="q">¿Qué documento me falta?</span><span class="q">¿Ha contestado la otra parte?</span><span class="q">¿Me mandáis copia de la sentencia?</span><span class="q">¿Cuándo tengo que pagar la provisión?</span><span class="q">¿Tengo que ir yo al juzgado?</span>
+        </div>
+      </div>
+      <div class="col">
+        <h3>Criterio jurídico</h3>
+        <div class="who">Sigue siendo tuyo, siempre</div>
+        <div>
+          <span class="q">¿Me conviene aceptar el acuerdo?</span><span class="q">¿Recurrimos?</span><span class="q">¿Qué pasa si este mes no pago la pensión?</span><span class="q">¿Puedo cambiar el régimen de visitas?</span><span class="q">¿Qué riesgo tengo si firmo?</span><span class="q">Cualquier respuesta que comprometa al despacho</span>
+        </div>
+      </div>
+    </div>
+    <div class="rule">
+      <p>Información para quien tenga el dato. Criterio para el abogado.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.tried{width:100%;border-collapse:collapse;margin-top:26px;font-size:16px;line-height:1.5}
+.tried th{text-align:left;font:600 14px Poppins,Arial,sans-serif;color:var(--green);padding:0 18px 12px 0;border-bottom:2px solid var(--green)}
+.tried td{padding:18px 18px 18px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tried td:first-child{font:600 16px/1.35 Poppins,Arial,sans-serif;width:26%}
+.tried td:nth-child(2){color:var(--soft);width:28%}
+.tried td:last-child{padding-right:0}
+.tried .brk{display:none;font:600 13px Poppins,Arial,sans-serif;color:#A8854A;margin-top:6px}
+.close{margin-top:30px;background:var(--sand);color:var(--ink);border-left:4px solid var(--gold);border-radius:6px 14px 14px 6px;padding:clamp(22px,3vw,34px)}
+.close p{font:500 clamp(17px,1.7vw,21px)/1.45 Poppins,Arial,sans-serif;margin:0;max-width:62ch}
+.close p+p{margin-top:12px;font:400 17px/1.55 "Source Serif 4",Georgia,serif;color:var(--soft)}
+@media(max-width:700px){.tried thead{display:none}.tried tr{display:grid;padding:16px 0;border-bottom:1px solid var(--line)}.tried td{border:0;padding:3px 0;width:auto!important}.tried td:nth-child(2)::before{content:"Lo que resuelve: ";font:600 13px Poppins,Arial,sans-serif;color:var(--green)}.tried td:first-child{font-size:17px;margin-bottom:4px}.tried .brk{display:block}}
+</style>
+<section class="band" id="probado">
+  <div class="wrap">
+    <h2>Lo que probablemente ya has probado, y por qué no aguanta</h2>
+    <p>Nada de esto es nuevo para ti. Si la comunicación con los clientes sigue comiéndote el día, no es porque no sepas qué hacer.</p>
+    <table class="tried">
+      <thead><tr><th>Lo que se suele hacer</th><th>Lo que resuelve</th><th>Dónde se rompe</th></tr></thead>
+      <tbody>
+        <tr><td>Avisar al cliente cada vez que hay un movimiento</td><td>Evita el «¿hay novedades?» cuando el aviso llega a tiempo.</td><td><span class="brk">Dónde se rompe</span>Depende de que alguien se acuerde de mandarlo, en cada movimiento y de cada expediente. Con muchos asuntos abiertos se manda cuando hay tiempo, que es casi nunca.</td></tr>
+        <tr><td>Explicar los plazos al aceptar el encargo</td><td>Ajusta las expectativas al principio.</td><td><span class="brk">Dónde se rompe</span>A las pocas semanas se olvida. Cuando el cliente lleva un mes sin noticias, vuelve a preguntar igual.</td></tr>
+        <tr><td>Contestar en franjas fijas del día</td><td>Reduce las veces que te cortan.</td><td><span class="brk">Dónde se rompe</span>No reduce las consultas: contestas las mismas, solo que más tarde. Y el cliente preocupado llama igual, a la hora que sea.</td></tr>
+        <tr><td>Tener respuestas preparadas</td><td>Ahorra redactar lo mismo cada vez.</td><td><span class="brk">Dónde se rompe</span>Solo ahorra la redacción. Identificar al cliente, buscar el expediente y comprobar en qué punto está sigue siendo trabajo tuyo.</td></tr>
+        <tr><td>Que la secretaria o un compañero filtre</td><td>Te quita las llamadas más sencillas.</td><td><span class="brk">Dónde se rompe</span>Para contestar necesita saber cómo va el asunto, y eso suele estar en tu cabeza o en tu correo. Acaba preguntándote a ti.</td></tr>
+        <tr><td>Llevar apuntado el estado de cada expediente</td><td>Permite que otra persona conteste sin ti.</td><td><span class="brk">Dónde se rompe</span>Funciona mientras está al día. Mantenerlo al día con muchos expedientes es un trabajo en sí, y es lo primero que se deja cuando hay prisa.</td></tr>
+      </tbody>
+    </table>
+    <div class="close">
+      <p>Todas tienen el mismo punto débil: dependen de que alguien, normalmente tú, mantenga la información al día y se la haga llegar al cliente.</p>
+      <p>Lo que aguanta en el tiempo es que el cliente pueda saber cómo va su asunto sin que nadie tenga que acordarse de contárselo, y que a ti solo te llegue lo que necesita tu criterio.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.map{margin-top:26px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--paper)}
+.mrow{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr)) 44px;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.mrow.head{font:600 13.5px Poppins,Arial,sans-serif;color:var(--green);background:var(--bg)}
+.mrow textarea,.mrow select{width:100%;min-height:44px;font:16px Poppins,Arial,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0 10px}
+.mrow textarea{font:16px/1.35 "Source Serif 4",Georgia,serif;padding:10px;resize:none;overflow:hidden;display:block}
+.mrow .cnt{display:block;margin-top:4px;font:500 13px Poppins,Arial,sans-serif;color:#A8854A}
+.mrow select:disabled{opacity:.35}
+.mrow .x{background:transparent;border:0;color:var(--soft);font-size:22px;min-height:44px}
+.mrow .lbl{display:none;font:600 13px Poppins,Arial,sans-serif;color:var(--green)}
+.madd{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px}
+.msum{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);margin-top:22px;background:var(--sand);color:var(--ink);border-radius:16px;padding:clamp(22px,3vw,34px);align-items:center}
+.msum .big{font:700 clamp(44px,6vw,72px)/1 Poppins,Arial,sans-serif;letter-spacing:-.03em;color:var(--green)}
+.msum .big small{font-size:.32em;font-weight:600;letter-spacing:0;color:var(--soft)}
+.msum p{color:var(--ink);margin:10px 0 0}
+.mbars div{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:10px;font:500 14px Poppins,Arial,sans-serif;margin-bottom:10px}
+.mbars .t{grid-column:1/-1;height:10px;border-radius:5px;background:rgba(43,27,20,.1);overflow:hidden}
+.mbars .t i{display:block;height:100%;background:var(--gold)}
+.mbars b{text-align:right}
+@media(max-width:760px){.mrow.head{display:none}.mrow{grid-template-columns:minmax(0,1fr) 44px;padding:16px}.mrow .mq{grid-column:1/2}.msum .big small{display:block;margin-top:8px}.mrow .x{grid-column:2;grid-row:1}.mrow .f{grid-column:1/-1}.mrow .lbl{display:block;margin-bottom:4px}.msum{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="mapa">
+  <div class="wrap">
+    <h2>Mapa de tus consultas</h2>
+    <p>Para cada pregunta que más se repite en tu despacho, marca qué la responde, dónde está ese dato y quién lo mantiene al día. Si no sabes cuáles son, empieza con las del ejemplo y deja que el registro semanal te lo diga: cada pregunta que marques allí aparece aquí con las veces que ha llegado, y las más frecuentes suben arriba. Se guarda en este navegador.</p>
+    <div class="map">
+      <div class="mrow head"><span>Pregunta del cliente</span><span>¿Qué la responde?</span><span>¿Dónde está el dato?</span><span>¿Quién lo actualiza?</span><span></span></div>
+      <div id="mBody"></div>
+      <div class="madd"><button class="ghost" id="mAdd" type="button">+ Añadir pregunta</button><button class="ghost" id="mCopy" type="button">Copiar mi mapa</button><button class="ghost" id="mReset" type="button">Volver al ejemplo</button></div>
+    </div>
+    <div class="msum" aria-live="polite">
+      <div><div class="big" id="mBig">0<small> de 0</small></div><p id="mTxt"></p></div>
+      <div class="mbars" id="mBars"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cta{background:var(--sand);color:var(--ink);border-top:1px solid var(--line)}
+.cta p{color:var(--ink);font-size:18px}
+.res{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,2.4vw,26px);margin:22px 0 26px;max-width:720px}
+.res q{display:block;font:500 clamp(17px,1.7vw,20px)/1.45 Poppins,Arial,sans-serif;quotes:none;margin-bottom:14px}
+.res button{background:var(--gold);color:#2B1B14;border:0;padding:0 18px}
+.sig{display:flex;align-items:center;gap:14px;margin-top:34px;padding-top:24px;border-top:1px solid var(--line);font:500 15px/1.5 Poppins,Arial,sans-serif;color:var(--soft)}
+.sig b{color:var(--ink);display:block}
+.sig a{color:var(--gold-d)}
+.fine{margin-top:22px;font:13px/1.55 Poppins,Arial,sans-serif;color:var(--soft);max-width:70ch}
+</style>
+<section class="band cta" id="siguiente">
+  <div class="wrap">
+    <h2>¿Cuál es tu número?</h2>
+    <p>Haz la cuenta con tus cifras reales y cuéntanos el resultado en LinkedIn. Te lo dejamos preparado para copiar:</p>
+    <div class="res"><q id="msg"></q><button id="copyMsg">Copiar mi resultado</button> <span class="small" id="copied"></span></div>
+    <p>Si te sale más de lo que esperabas, te proponemos 20 minutos por videollamada para analizar cómo trabajáis: por dónde os llegan las consultas, quién las responde y dónde está la información. Y si te encaja, te preparamos una demo adaptada a tu despacho para que veas cómo quedaría. Todo gratuito y sin ningún compromiso.</p>
+    <a class="btn pri" href="https://iuristech.io/#contacto">Pedir la demo gratuita</a>
+    <div class="sig"><img src="data:image/png;base64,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" alt="" style="height:40px;width:auto"><div><b>El equipo de Iuristech</b><a href="https://iuristech.io">iuristech.io</a></div></div>  </div>
+</section>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const fmt = (n, d = 0) => n.toLocaleString('es-ES', {minimumFractionDigits: d, maximumFractionDigits: d});
+const hhmm = m => { const h = Math.floor(m / 60), r = Math.round(m % 60); return h ? (r ? h + ' h ' + r + ' min' : h + ' h') : r + ' min'; };
+
+/* ---- the agenda: one Tuesday, twice ---- */
+const DAY = 600, ANS = 6, REF = 12, LUNCH = [300, 360];
+const arrivals = [[22,'tel'],[51,'wa'],[74,'mail'],[108,'tel'],[131,'wa'],[167,'wa'],[199,'tel'],[236,'mail'],[262,'wa'],[368,'tel'],[401,'wa'],[437,'mail'],[470,'tel'],[512,'wa'],[548,'tel']];
+const CRIT = new Set([199]);
+const critArr = arrivals.filter(([a]) => CRIT.has(a));
+const typeOf = list => m => {
+  if (m >= LUNCH[0] && m < LUNCH[1]) return 'lunch';
+  for (const [a] of list) { if (m >= a && m < a + ANS) return 'ans'; if (m >= a + ANS && m < a + ANS + REF) return 'ref'; }
+  return 'work';
+};
+const typeA = typeOf(arrivals), typeB = typeOf(critArr);
+const runs = (fn, t) => { const r = []; for (let m = 0; m < t; m++) { const k = fn(m); const l = r[r.length - 1]; if (l && l.k === k) l.b = m + 1; else r.push({k, a: m, b: m + 1}); } return r; };
+const longestWork = rs => rs.reduce((x, r) => r.k === 'work' ? Math.max(x, r.b - r.a) : x, 0);
+const clock = m => { const h = 9 + Math.floor(m / 60), r = Math.floor(m % 60); return h + ':' + String(r).padStart(2, '0'); };
+const pct = m => (m / DAY * 100) + '%';
+const icon = k => `<svg viewBox="0 0 16 16"><use href="#i-${k}"/></svg>`;
+
+const trA = $('trA'), trB = $('trB'), agenda = $('agenda');
+function build(tr, fn, list, wide) {
+  const evs = runs(fn, DAY).map(r => {
+    const mins = r.b - r.a, lab = r.k === 'work' && mins >= (wide ? 90 : 45) ? `<b>${wide ? 'Trabajo concentrado' : 'Concentrado'}<span>${hhmm(mins)}</span></b>` : r.k === 'lunch' ? 'Comida' : '';
+    return `<div class="ev ${r.k}" style="top:${pct(r.a)};height:calc(${pct(mins)} - 1px)">${lab}</div>`;
+  }).join('');
+  const chips = list.map(([a, k]) => {
+    const crit = wide && CRIT.has(a);
+    return `<span class="chip${crit ? ' crit' : ''}" data-a="${a}" style="top:${pct(a + 3)}">${icon(k)}${crit ? 'Tu criterio' : ''}</span>`;
+  }).join('');
+  tr.innerHTML = `<div class="layer">${evs}</div>${chips}<div class="now"></div>`;
+}
+build(trA, typeA, arrivals, false);
+build(trB, typeB, arrivals, true);
+
+const DUR = 9000;
+let t0 = 0, raf = 0, played = false, shownTray = 0;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function paint(t) {
+  const p = pct(t);
+  [trA, trB].forEach(tr => tr.style.setProperty('--p', p));
+  $('agClock').textContent = t >= DAY ? '19:00' : clock(t);
+  const ra = runs(typeA, Math.floor(t)), rb = runs(typeB, Math.floor(t));
+  const ca = arrivals.filter(([a]) => a <= t).length, cb = critArr.filter(([a]) => a <= t).length;
+  $('stA').textContent = `${ca} ${ca === 1 ? 'te corta' : 'te cortan'} · máx. seguido ${hhmm(longestWork(ra))}`;
+  $('stB').textContent = `${cb} te ${cb === 1 ? 'corta' : 'cortan'} · máx. seguido ${hhmm(longestWork(rb))}`;
+  trA.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', +c.dataset.a <= t));
+  let tray = 0;
+  trB.querySelectorAll('.chip').forEach(c => {
+    const a = +c.dataset.a;
+    if (CRIT.has(a)) { c.classList.toggle('on', a <= t); return; }
+    const reached = a <= t, gone = t - a > 14 || t >= DAY;
+    if (reached && !c.classList.contains('on') && !c.classList.contains('away')) c.classList.add('on');
+    if (gone && reached && !c.classList.contains('away')) {
+      c.style.setProperty('--dy', (trB.clientHeight * (1 - (a + 3) / DAY) + 28) + 'px');
+      c.classList.remove('on'); c.classList.add('away');
+    }
+    if (gone && reached) tray++;
+  });
+  if (tray !== shownTray) { const b = $('tray'); b.textContent = tray; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); shownTray = tray; }
+  agenda.classList.toggle('done', t >= DAY);
+}
+function tick(now) {
+  const t = Math.min(DAY, (now - t0) / DUR * DAY);
+  paint(t);
+  if (t < DAY) raf = requestAnimationFrame(tick);
+}
+function play() {
+  cancelAnimationFrame(raf);
+  trB.querySelectorAll('.chip').forEach(c => c.classList.remove('on', 'away'));
+  shownTray = 0; $('tray').textContent = 0;
+  if (reduce) { trB.querySelectorAll('.chip:not(.crit)').forEach(c => c.style.display = 'none'); paint(DAY); return; }
+  t0 = performance.now(); raf = requestAnimationFrame(tick);
+}
+paint(0);
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting && !played) { played = true; play(); o.disconnect(); } }, {threshold: .35}).observe(agenda);
+$('replay').addEventListener('click', play);
+if (reduce) $('replay').hidden = true;
+
+/* ---- calculator ---- */
+const s1 = $('s1'), s2 = $('s2'), s3 = $('s3');
+function calc() {
+  const q = +s1.value, m = +s2.value, r = +s3.value;
+  const year = q * m * 48 / 60, month = year / 12, days = year / 8;
+  $('v1').textContent = q; $('v2').textContent = m + ' min'; $('v3').textContent = fmt(r) + ' €';
+  $('oM').textContent = fmt(month, month < 10 && month % 1 ? 1 : 0);
+  $('oA').textContent = fmt(year) + ' h';
+  $('oJ').textContent = fmt(days, days < 10 && days % 1 ? 1 : 0);
+  $('oE').textContent = fmt(year * r) + ' €';
+  const full = Math.floor(Math.min(days, 60)), part = Math.min(days, 60) - full;
+  $('oD').innerHTML = '<i></i>'.repeat(full) + (part > .05 ? `<i class="part" style="--p:${Math.round(part * 100)}%"></i>` : '') + (days > 60 ? '<span class="small" style="color:var(--ink)">+' + fmt(days - 60) + '</span>' : '');
+  $('msg').textContent = `Me salen unas ${q} consultas a la semana, de ${m} minutos cada una: ${fmt(month, month < 10 && month % 1 ? 1 : 0)} horas al mes.`;
+}
+[s1, s2, s3].forEach(s => s.addEventListener('input', calc));
+calc();
+
+/* ---- weekly register ---- */
+const CH = [['tel','Llamada'],['wa','WhatsApp'],['mail','Correo'],['pers','En persona']];
+const KEY = 'iuristech-registro-v1';
+let log = [];
+try { log = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { log = []; }
+let ch = 'tel';
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(log)); } catch (e) {} };
+function chips() {
+  $('ch').innerHTML = CH.map(([k, n]) => `<button type="button" data-k="${k}" aria-pressed="${k === ch}">${n}</button>`).join('');
+}
+$('ch').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ch = b.dataset.k; chips(); });
+function render() {
+  const n = log.length, info = log.filter(x => x.t === 'i').length, crit = n - info;
+  $('rT').textContent = n;
+  const first = n ? new Date(log[0].d) : null;
+  $('rS').textContent = first ? '· desde el ' + first.toLocaleDateString('es-ES', {day: 'numeric', month: 'long'}) : '';
+  $('rSplit').innerHTML = n ? `<i style="width:${info / n * 100}%;background:var(--gold)"></i><i style="width:${crit / n * 100}%;background:var(--green)"></i>` : '';
+  $('rP').textContent = n ? `${info} pedían un dato (${Math.round(info / n * 100)} %) y ${crit} necesitaban tu criterio.` : 'Aún no has registrado ninguna. Pulsa un botón cada vez que te llegue una consulta.';
+  const max = Math.max(1, ...CH.map(([k]) => log.filter(x => x.c === k).length));
+  $('rC').innerHTML = CH.map(([k, name]) => {
+    const i = log.filter(x => x.c === k && x.t === 'i').length, c = log.filter(x => x.c === k && x.t === 'c').length;
+    return `<div class="bar"><span>${name}</span><span class="t"><i style="width:${i / max * 100}%;background:var(--gold)"></i><i style="width:${c / max * 100}%;background:var(--green)"></i></span><span class="n">${i + c}</span></div>`;
+  }).join('');
+}
+let selQ = '';
+function qchips() {
+  const qs = map.map(m => m.q).filter(Boolean);
+  $('qch').innerHTML = qs.map(q => `<button type="button" data-q="${esc(q)}" aria-pressed="${q === selQ}">${esc(q)}</button>`).join('') + `<button type="button" data-q="__other" aria-pressed="${selQ === '__other'}">Otra</button>`;
+  $('qOther').hidden = selQ !== '__other';
+}
+$('qch').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const q = b.dataset.q; selQ = selQ === q ? '' : q; qchips(); if (selQ === '__other') $('qOther').focus(); });
+const add = t => {
+  let q = selQ === '__other' ? $('qOther').value.trim() : selQ;
+  const e = {t, c: ch, d: Date.now()}; if (q) e.q = q;
+  log.push(e); save();
+  if (q) { let row = map.find(m => m.q === q); if (!row) { row = {q, r: 0, d: 0, w: 0}; map.push(row); } if (!row.r) row.r = t === 'i' ? 1 : 2; msave(); }
+  selQ = ''; $('qOther').value = ''; render(); mrender();
+};
+$('addI').addEventListener('click', () => add('i'));
+$('addC').addEventListener('click', () => add('c'));
+$('undo').addEventListener('click', () => { log.pop(); save(); render(); mrender(); });
+function confirmBox(btn, msg, yes, onYes) {
+  const box = btn.parentElement;
+  if (box.nextElementSibling && box.nextElementSibling.classList.contains('confirm')) return;
+  const c = document.createElement('div');
+  c.className = 'confirm'; c.setAttribute('role', 'alertdialog');
+  c.innerHTML = `<span>${msg}</span><button type="button" class="yes">${yes}</button><button type="button" class="ghost">Cancelar</button>`;
+  box.after(c);
+  c.querySelector('.yes').addEventListener('click', () => { onYes(); c.remove(); });
+  c.querySelector('.ghost').addEventListener('click', () => c.remove());
+  c.querySelector('.yes').focus();
+}
+$('clr').addEventListener('click', e => {
+  if (!log.length) return;
+  confirmBox(e.currentTarget, `¿Borrar las ${log.length} consultas registradas? No se puede deshacer.`, 'Sí, borrar', () => { log = []; save(); render(); mrender(); });
+});
+$('use').addEventListener('click', () => {
+  if (!log.length) return;
+  const days = (Date.now() - log[0].d) / 864e5;
+  s1.value = Math.min(80, Math.max(1, days >= 7 ? Math.round(log.length / days * 7) : log.length));
+  calc(); $('numero').scrollIntoView({behavior: 'smooth'});
+});
+
+
+/* ---- consultation map ---- */
+const MKEY = 'iuristech-mapa-v1';
+const RESP = ['', 'Un dato del expediente', 'El criterio del abogado'];
+const DONDE = ['', 'En el gestor de expedientes', 'En el correo o el WhatsApp', 'En papel o en una carpeta', 'Solo en mi cabeza'];
+const QUIEN = ['', 'Yo', 'Secretaría o un compañero', 'Nadie de forma fija'];
+const PRESET = ['¿Hay alguna novedad en mi asunto?', '¿Os llegó la documentación que envié?', '¿Qué documentos me faltan por entregar?', '¿Cuándo es la vista o la próxima cita?', '¿Ha contestado la otra parte?', '¿Cuánto tengo pendiente de pagar?', '¿Me mandáis copia del escrito o la sentencia?', '¿Me conviene aceptar el acuerdo?'];
+let map;
+try { map = JSON.parse(localStorage.getItem(MKEY)); } catch (e) { map = null; }
+if (!Array.isArray(map)) map = PRESET.map(q => ({q, r: 0, d: 0, w: 0}));
+const msave = () => { try { localStorage.setItem(MKEY, JSON.stringify(map)); } catch (e) {} };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const opts = (list, v) => list.map((o, i) => `<option value="${i}"${i === v ? ' selected' : ''}>${i ? o : 'Elige…'}</option>`).join('');
+const grow = el => { el.style.height = 'auto'; el.style.height = el.scrollHeight + 2 + 'px'; };
+const cnt = q => q ? log.filter(x => x.q === q).length : 0;
+function mrender() {
+  map.sort((a, b) => cnt(b.q) - cnt(a.q));
+  $('mBody').innerHTML = map.map((m, i) => `<div class="mrow" data-i="${i}">
+    <div class="mq"><span class="lbl">Pregunta</span><textarea id="mq${i}" data-f="q" rows="1" aria-label="Pregunta del cliente">${esc(m.q)}</textarea>${cnt(m.q) ? `<span class="cnt">Ha llegado ${cnt(m.q)} ${cnt(m.q) === 1 ? 'vez' : 'veces'} en tu registro</span>` : ''}</div>
+    <div class="f"><span class="lbl">¿Qué la responde?</span><select id="mr${i}" data-f="r" aria-label="Qué la responde">${opts(RESP, m.r)}</select></div>
+    <div class="f"><span class="lbl">¿Dónde está el dato?</span><select id="md${i}" data-f="d" aria-label="Dónde está el dato"${m.r === 2 ? ' disabled' : ''}>${opts(DONDE, m.d)}</select></div>
+    <div class="f"><span class="lbl">¿Quién lo actualiza?</span><select id="mw${i}" data-f="w" aria-label="Quién lo actualiza"${m.r === 2 ? ' disabled' : ''}>${opts(QUIEN, m.w)}</select></div>
+    <button class="x" type="button" data-del="${i}" aria-label="Quitar esta pregunta">×</button></div>`).join('');
+  document.querySelectorAll('.mrow textarea').forEach(grow);
+  msum(); if (typeof qchips === 'function') qchips();
+}
+function msum() {
+  const n = map.length, data = map.filter(m => m.r === 1), crit = map.filter(m => m.r === 2).length, todo = n - data.length - crit;
+  const shared = data.filter(m => m.d === 1 && m.w && m.w !== 3).length, head = data.filter(m => m.d === 4 || m.w === 1).length;
+  $('mBig').innerHTML = `${data.length}<small> de ${n} preguntas se responden con un dato</small>`;
+  $('mTxt').textContent = todo ? `Te quedan ${todo} por clasificar.` : data.length ? (head ? `${head} de esas respuestas dependen de ti: el dato está solo en tu cabeza o lo actualizas tú. Mientras sea así, esas consultas te van a seguir llegando.` : 'Los datos que responden a tus consultas ya están en un sitio compartido y los mantiene alguien que no eres tú. Ese es el punto de partida para que dejen de llegarte.') : 'Ninguna de tus preguntas se responde solo con un dato.';
+  const rows = [['Se responden con un dato', data.length], ['Necesitan tu criterio', crit], ['El dato está en un sitio compartido y al día', shared], ['El dato depende de ti', head]];
+  $('mBars').innerHTML = rows.map(([l, v]) => `<div><span>${l}</span><b>${v}</b><span class="t"><i style="width:${n ? v / n * 100 : 0}%"></i></span></div>`).join('');
+}
+$('mBody').addEventListener('input', e => {
+  const row = e.target.closest('.mrow'); if (!row) return; const i = +row.dataset.i, f = e.target.dataset.f;
+  if (f === 'q') { const old = map[i].q, nw = e.target.value; log.forEach(x => { if (x.q === old && old) x.q = nw; }); map[i].q = nw; grow(e.target); msave(); save(); return; }
+  map[i][f] = +e.target.value; if (f === 'r' && map[i].r === 2) { map[i].d = 0; map[i].w = 0; }
+  msave(); if (f === 'r') mrender(); else msum();
+});
+$('mBody').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (!b) return; map.splice(+b.dataset.del, 1); msave(); mrender(); });
+$('mAdd').addEventListener('click', () => { map.push({q: '', r: 0, d: 0, w: 0}); msave(); mrender(); const el = $('mq' + (map.length - 1)); el && el.focus(); });
+$('mReset').addEventListener('click', e => {
+  confirmBox(e.currentTarget, '¿Volver a las preguntas de ejemplo? Se borra tu mapa.', 'Sí, volver al ejemplo', () => { map = PRESET.map(q => ({q, r: 0, d: 0, w: 0})); msave(); mrender(); });
+});
+$('mCopy').addEventListener('click', async e => {
+  const b = e.currentTarget, txt = 'Mapa de consultas\n' + map.map(m => `- ${m.q || '(sin texto)'}: ${RESP[m.r] || 'sin clasificar'}${m.r === 1 ? ` · ${DONDE[m.d] || '?'} · actualiza: ${QUIEN[m.w] || '?'}` : ''}`).join('\n');
+  try { await navigator.clipboard.writeText(txt); b.textContent = 'Copiado'; } catch (err) { b.textContent = 'No se pudo copiar'; }
+  setTimeout(() => { b.textContent = 'Copiar mi mapa'; }, 2200);
+});
+chips(); render(); mrender();
+
+/* ---- copy buttons ---- */
+async function copy(text, btn) {
+  try { await navigator.clipboard.writeText(text); btn.textContent = 'Copiado'; }
+  catch (e) { const r = document.createRange(); r.selectNodeContents(btn.closest('.tpl, .res').querySelector('p, q')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Seleccionado: cópialo'; }
+  setTimeout(() => { btn.textContent = btn.id === 'copyMsg' ? 'Copiar mi resultado' : 'Copiar'; }, 2200);
+}
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => copy(b.closest('.tpl').querySelector('p').textContent, b)));
+$('copyMsg').addEventListener('click', e => copy($('msg').textContent, e.currentTarget));
+}
+</script>
+</body>
+</html>
